@@ -8,7 +8,7 @@ var D={
 'CREVA سوق المواهب والمعدات الإعلامية في العراق':'CREVA, the marketplace for media talent and equipment in Iraq',
 'CREVA، حيث تلتقي الموهبة بالفرصة. سوق المواهب والمعدات الإعلامية في العراق.':'CREVA, where talent meets opportunity. The marketplace for media talent and equipment in Iraq.',
 'الدعم':'Support','💬 الدعم':'💬 Support','الشروط والخصوصية':'Terms & Privacy',
-'تصوير':'Photography','مونتاج':'Video editing','تصميم':'Design','تصميم - ديزاين':'Design - Design','تصميم - جرافيك':'Design - Graphic','ديزاين':'Design','جرافيك':'Graphic','درون':'Drone','صوت':'Audio','إنتاج فني':'Art production',
+'تصوير':'Photography','مونتاج':'Video editing','تصميم':'Design','تصميم ديزاين':'Design','تصميم كرافيك':'Graphic design','درون':'Drone','صوت':'Audio','إنتاج فني':'Art production',
 'إضاءة':'Lighting','تأجير استوديوهات':'Studio rental','تأجير معدات':'Equipment rental','موديل':'Models',
 'موديل - ذكر':'Models - Male','موديل - أنثى':'Models - Female','ذكر':'Male','أنثى':'Female','الكل':'All',
 'عريف حفلات ومؤتمرات':'Event & conference host','صانع محتوى':'Content creator',
