@@ -320,7 +320,7 @@ route();cfg();
 if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 function sess(x){U=x?x.user:null;ADM=false;MYB=null;if(U)setTimeout(pushSync,1500);document.getElementById('acc').textContent=U?'حسابي':'دخول';
 var o=document.getElementById('adl');if(o)o.remove();
-(U?sb.from('admins').select('user_id').eq('user_id',U.id).maybeSingle():Promise.resolve({data:null})).then(function(r){ADM=!!r.data;if(ADM)document.querySelector('nav').insertAdjacentHTML('beforeend','<a id="adl" href="#/admin">الإدارة</a>');ld()})}
+(U?sb.from('admins').select('user_id').eq('user_id',U.id).maybeSingle():Promise.resolve({data:null})).then(function(r){ADM=!!r.data;var o2=document.getElementById('adl');if(o2)o2.remove();if(ADM)document.querySelector('nav').insertAdjacentHTML('beforeend','<a id="adl" href="#/admin">الإدارة</a>');ld()})}
 if(sb){sb.auth.getSession().then(function(r){sess(r.data.session)});sb.auth.onAuthStateChange(function(e,x){setTimeout(function(){sess(x);if(e=='PASSWORD_RECOVERY')location.hash='#/newpw'},0)})}
 else setTimeout(function(){toast('الموقع غير متصل بقاعدة البيانات: ضع رابط Supabase والمفتاح في أول كود الصفحة')},700);
 </script>
