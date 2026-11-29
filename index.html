@@ -101,20 +101,21 @@ footer{border-top:1px solid var(--bd);padding:22px 0 30px;color:var(--mu);font-s
 .lgb{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:8px 12px;font:700 14px Creva,Cairo,Tahoma,sans-serif;cursor:pointer;white-space:nowrap}.lgb:hover{border-color:var(--p)}select.lgb{width:auto;appearance:none;-webkit-appearance:none;text-align:center;padding:8px 10px}html[lang=en] body,html[lang=en] .btn,html[lang=en] .chip,html[lang=en] input,html[lang=en] select,html[lang=en] textarea,html[lang=en] .acc,html[lang=en] .acc small,html[lang=en] #intro .cue,html[lang=en] .lgb{font-family:Creva,Cairo,"Segoe UI",Tahoma,sans-serif}html[lang=en] nav{margin-inline-start:auto}@media(max-width:600px){.lgb{padding:8px 9px;font-size:13px}}@media(max-width:600px){header .w{gap:5px;padding:0 10px}header .btn{padding:6px 8px;font-size:12px;font-weight:600}.logo svg{height:28px}select.lgb{padding:6px 4px;font-size:12px;width:56px}}
 /* animated backdrop behind the four markets: grading light, film strip, lens (CSS only) */
 .mk{position:relative;isolation:isolate}
-.mk-bg{position:absolute;inset:-36px -18px;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 52% 56% at 50% 50%,#000 48%,transparent 100%);mask-image:radial-gradient(ellipse 52% 56% at 50% 50%,#000 48%,transparent 100%)}
+.mk-bg{position:absolute;inset:-150px -18px -30px;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 55% 58% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 52% 56% at 50% 50%,#000 48%,transparent 100%)}
 .mk-bg i{position:absolute;display:block}
-.mk-bg .g1{width:520px;height:520px;inset-inline-start:-120px;top:-60px;background:radial-gradient(circle,rgba(242,169,59,.38),transparent 68%);animation:mkA 22s ease-in-out infinite alternate}
-.mk-bg .g2{width:560px;height:560px;inset-inline-end:-140px;bottom:-120px;background:radial-gradient(circle,rgba(46,168,212,.28),transparent 68%);animation:mkB 26s ease-in-out infinite alternate}
-.mk-bg .fs{left:-80px;width:calc(100% + 160px);height:14px;background:repeating-linear-gradient(90deg,rgba(242,169,59,.42) 0 22px,transparent 22px 40px);border-radius:3px;animation:mkF 6s linear infinite}
-.mk-bg .fs.t{top:34px}.mk-bg .fs.b{bottom:34px;animation-direction:reverse}
-.mk-bg .ln{position:absolute;width:380px;height:380px;inset-inline-end:-90px;top:30px;color:rgba(242,169,59,.3);animation:mkR 90s linear infinite}
+.mk-bg .g1{width:760px;height:760px;inset-inline-start:-160px;top:-120px;background:radial-gradient(circle,rgba(242,169,59,.38),transparent 68%);animation:mkA 22s ease-in-out infinite alternate}
+.mk-bg .g2{width:800px;height:800px;inset-inline-end:-180px;bottom:-200px;background:radial-gradient(circle,rgba(46,168,212,.28),transparent 68%);animation:mkB 26s ease-in-out infinite alternate}
+.mk-bg .fs{left:-80px;width:calc(100% + 160px);height:18px;background:repeating-linear-gradient(90deg,rgba(242,169,59,.42) 0 28px,transparent 28px 52px);border-radius:3px;animation:mkF 6s linear infinite}
+.mk-bg .fs.t{top:70px}.mk-bg .fs.b{bottom:20px;animation-direction:reverse}
+.mk-bg .ln{position:absolute;width:560px;height:560px;inset-inline-end:-120px;top:10px;color:rgba(242,169,59,.3);animation:mkR 90s linear infinite}
 .mk .card{background:rgba(24,40,63,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 :root[data-theme="light"] .mk .card{background:rgba(255,255,255,.78)}
 @keyframes mkA{to{transform:translate(160px,90px) scale(1.15)}}
 @keyframes mkB{to{transform:translate(-150px,-80px) scale(1.1)}}
-@keyframes mkF{to{transform:translateX(-80px)}}
+@keyframes mkF{to{transform:translateX(-104px)}}
 @keyframes mkR{to{transform:rotate(360deg)}}
-@media(max-width:600px){.mk-bg .ln{width:260px;height:260px;inset-inline-end:-80px}.mk-bg .g1,.mk-bg .g2{width:360px;height:360px}}
+@media(min-width:1220px){.mk-bg{inset-inline:-90px}}
+@media(max-width:600px){.mk-bg{inset:-110px -18px -20px}.mk-bg .ln{width:380px;height:380px;inset-inline-end:-110px}.mk-bg .g1,.mk-bg .g2{width:480px;height:480px}}
 @media(prefers-reduced-motion:reduce),(prefers-reduced-data:reduce){.mk-bg *{animation:none!important}}
 .sup-fab{position:fixed;inset-inline-start:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--g);color:#0F1B2D;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 </style>
