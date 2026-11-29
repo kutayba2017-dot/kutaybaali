@@ -324,7 +324,7 @@ var o=document.getElementById('adl');if(o)o.remove();
 if(sb){sb.auth.getSession().then(function(r){sess(r.data.session)});sb.auth.onAuthStateChange(function(e,x){setTimeout(function(){sess(x);if(e=='PASSWORD_RECOVERY')location.hash='#/newpw'},0)})}
 else setTimeout(function(){toast('الموقع غير متصل بقاعدة البيانات: ضع رابط Supabase والمفتاح في أول كود الصفحة')},700);
 </script>
-<script src="lang-en.js?v=2"></script>
-<script src="lang.js?v=3"></script>
+<script src="lang-en.js?v=3"></script>
+<script src="lang.js?v=4"></script>
 </body>
 </html>
