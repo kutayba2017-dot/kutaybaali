@@ -1,9 +1,9 @@
-/* CREVA language layer: Arabic (default) + Kurdish Sorani (ckb).
+/* CREVA language layer: Arabic (default) + Kurdish Sorani (ckb) + English (en).
    The page is written in Arabic. When Kurdish is on, visible texts are translated
    in the browser from the dictionary below. Values sent to the database stay Arabic. */
 (function(){
 var KEY='creva_lang',cur='ar';
-try{cur=localStorage.getItem(KEY)==='ckb'?'ckb':'ar'}catch(e){}
+try{var sv=localStorage.getItem(KEY);cur=(sv==='ckb'||sv==='en')?sv:'ar'}catch(e){}
 
 var D={
 /* header, footer, intro */
@@ -178,24 +178,27 @@ var PAT=[
 ];
 function tr1(s){var c=core(s);return c===null?s:c}
 function core(s){
- if(D.hasOwnProperty(s))return D[s];
- for(var i=0;i<PAT.length;i++){var m=s.match(PAT[i][0]);if(m)return PAT[i][1](m)}
- if(s.indexOf(' - ')>0){var dm=s.match(/^(.*?)(?:\s(\d{4}-\d{2}-\d{2}))?$/),ps=dm[1].split(' - '),ok=ps.every(function(x){return D.hasOwnProperty(x)});
-  if(ok)return ps.map(function(x){return D[x]}).join(' - ')+(dm[2]?' '+dm[2]:'')}
+ var SET=cur==='en'?EN():{D:D,PAT:PAT},d=SET.D,pt=SET.PAT;
+ if(d.hasOwnProperty(s))return d[s];
+ for(var i=0;i<pt.length;i++){var m=s.match(pt[i][0]);if(m)return pt[i][1](m)}
+ if(s.indexOf(' - ')>0){var dm=s.match(/^(.*?)(?:\s(\d{4}-\d{2}-\d{2}))?$/),ps=dm[1].split(' - '),ok=ps.every(function(x){return d.hasOwnProperty(x)});
+  if(ok)return ps.map(function(x){return d[x]}).join(' - ')+(dm[2]?' '+dm[2]:'')}
  var k=s.indexOf(': ');
- if(k>0&&D.hasOwnProperty(s.slice(0,k)))return D[s.slice(0,k)]+': '+s.slice(k+2);
+ if(k>0&&d.hasOwnProperty(s.slice(0,k)))return d[s.slice(0,k)]+': '+s.slice(k+2);
  return null}
+var ENC=null;
+function EN(){if(!ENC)ENC=(window.CREVA_LANG_EN?window.CREVA_LANG_EN(tr1):{D:{},PAT:[]});return ENC}
 function trText(s){var m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);if(!m[2])return null;var c=core(m[2]);return c===null?null:m[1]+c+m[3]}
 
 var rec=new WeakMap(),SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,CODE:1};
 var ATTRS=['placeholder','aria-label','title','alt'];
 function skipEl(e){return e&&(SKIP[e.nodeName]||(e.closest&&e.closest('[data-nt]')))}
 function doText(n){
- if(cur!=='ckb')return;
+ if(cur==='ar')return;
  var r=rec.get(n),v=n.nodeValue;
  if(r&&v===r.t)return;
  if(skipEl(n.parentNode))return;
- var pp=n.parentNode,dk=pp&&pp.getAttribute&&pp.getAttribute('data-ku'),t=dk&&v.trim()===pp.textContent.trim()?dk:trText(v);
+ var pp=n.parentNode,dk=pp&&pp.getAttribute&&pp.getAttribute('data-'+cur),t=dk&&v.trim()===pp.textContent.trim()?dk:trText(v);
  if(t!==null&&t!==v){rec.set(n,{o:v,t:t});n.nodeValue=t}
 }
 function doAttrs(e){
@@ -208,7 +211,7 @@ function doAttrs(e){
   if(t!==null&&t!==v){e.setAttribute(o,v);e.setAttribute('data-t-'+a,t);e.setAttribute(a,t)}
  })}
 function trTree(root){
- if(cur!=='ckb'||!root)return;
+ if(cur==='ar'||!root)return;
  if(root.nodeType===3){doText(root);return}
  if(root.nodeType!==1)return;
  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];
@@ -226,11 +229,12 @@ function restoreAll(){
   if(els[i].hasAttribute('data-o-'+a)){els[i].setAttribute(a,els[i].getAttribute('data-o-'+a));els[i].removeAttribute('data-o-'+a);els[i].removeAttribute('data-t-'+a)}})
 }
 var T0=document.title;
-function setTitle(){document.title=cur==='ckb'?(core(T0)||T0):T0}
+function setTitle(){document.title=cur!=='ar'?(core(T0)||T0):T0}
 function paint(){
  var b=document.getElementById('lg');
- document.documentElement.lang=cur==='ckb'?'ckb':'ar';
- if(b){b.textContent=cur==='ckb'?'عربي':'کوردی';b.setAttribute('aria-label',cur==='ckb'?'العربية':'کوردی')}
+ var h=document.documentElement;h.lang=cur;h.dir=cur==='en'?'ltr':'rtl';
+ if(b)b.value=cur;
+ var cv=document.querySelector('#intro .cv');if(cv&&cv.getAttribute('src')){var cf=cur==='en'?'cover-en.svg':cur==='ckb'?'cover-ckb.svg':'cover.svg';if(cv.getAttribute('src')!==cf)cv.src=cf}
  setTitle()}
 function setLang(l){
  if(l===cur)return;
@@ -243,13 +247,14 @@ window.toggleLang=function(){setLang(cur==='ckb'?'ar':'ckb')};
 window.LANGNOW=function(){return cur};
 
 var mo=new MutationObserver(function(ms){
- if(cur!=='ckb')return;
+ if(cur==='ar')return;
  ms.forEach(function(m){
   if(m.type==='characterData')doText(m.target);
   else for(var i=0;i<m.addedNodes.length;i++)trTree(m.addedNodes[i])})});
 function init(){
+ var lgs=document.getElementById('lg');if(lgs)lgs.onchange=function(){setLang(this.value)};
  paint();
  mo.observe(document.body,{childList:true,subtree:true,characterData:true});
- if(cur==='ckb')trTree(document.body)}
+ if(cur!=='ar')trTree(document.body)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
