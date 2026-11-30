@@ -114,17 +114,112 @@ footer{border-top:1px solid var(--bd);padding:22px 0 30px;color:var(--mu);font-s
 @keyframes mkB{to{transform:translate(-150px,-80px) scale(1.1)}}
 @keyframes mkF{to{transform:translateX(-104px)}}
 @keyframes mkR{to{transform:rotate(360deg)}}
-@media(min-width:1220px){.mk-bg{inset-inline:-90px}}
-@media(max-width:600px){.mk-bg{inset:-70px -18px -60px}.mk-bg .ln{width:380px;height:380px;inset-inline-end:-110px}.mk-bg .g1,.mk-bg .g2{width:480px;height:480px}}
+@media(min-width:1220px){.mk-bg{inset-inline:-40px}}
+@media(max-width:600px){.mk-bg{inset:-70px -14px -60px}.mk-bg .ln{width:380px;height:380px;inset-inline-end:-110px}.mk-bg .g1,.mk-bg .g2{width:480px;height:480px}}
 @media(prefers-reduced-motion:reduce),(prefers-reduced-data:reduce){.mk-bg *{animation:none!important}}
 .sup-fab{position:fixed;inset-inline-start:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--g);color:#0F1B2D;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+/* ===== v2 design: editing-room concept ===== */
+:root{--bg:#0B1524;--card:#12213A;--mu:#A5B1C4;--bd:rgba(255,255,255,.09);--bd2:rgba(255,255,255,.2);--in:#0A1322;--sh:0 28px 70px -28px rgba(0,0,0,.7)}
+:root[data-theme="light"]{--bg:#f6f4ef;--card:#fff;--mu:#56627a;--bd:rgba(15,27,45,.14);--bd2:rgba(15,27,45,.3);--in:#eef0f4;--sh:0 24px 60px -30px rgba(15,27,45,.35)}
+html{background:#0B1524}
+body::before{background:radial-gradient(900px 560px at 85% -4%,rgba(242,169,59,.15),transparent 65%),radial-gradient(820px 620px at -4% 28%,rgba(46,168,212,.12),transparent 65%),#0B1524}
+::selection{background:rgba(242,169,59,.35)}
+.w{max-width:1180px;padding:0 24px}
+header{background:rgba(11,21,36,.72);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px)}
+nav{gap:26px;font-size:15px;font-weight:600}
+nav a{position:relative;padding:6px 0}nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--p);transform:scaleX(0);transition:transform .25s}nav a:hover::after{transform:scaleX(1)}
+.btn{border-radius:14px;padding:12px 24px;box-shadow:0 12px 30px -14px rgba(242,169,59,.75);transition:transform .15s,filter .15s,border-color .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}.btn:active{transform:none}
+.btn.o{background:rgba(255,255,255,.04);box-shadow:none}.btn.o:hover{border-color:var(--p);filter:none}
+input,select,textarea{border-radius:12px;padding:12px 14px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 3px rgba(242,169,59,.22)}
+select option{background:#0F1D33;color:#f4f2ee}
+label{font-weight:600}
+section{margin:92px 0}
+h2{font-size:clamp(26px,3.6vw,40px);line-height:1.25;letter-spacing:-.01em}
+.card{border-radius:22px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012)),var(--card);transition:transform .25s,border-color .25s,box-shadow .25s}
+a.card:hover{transform:translateY(-4px);border-color:rgba(242,169,59,.5);box-shadow:var(--sh)}
+.fm.card{padding:32px;box-shadow:var(--sh)}
+.row{border-top-color:var(--bd)}
+/* hero */
+.hero{text-align:center;padding-top:clamp(26px,5vw,64px)}
+.rec{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 Montserrat,"Segoe UI",sans-serif;letter-spacing:.22em;color:var(--c);padding:9px 16px;border:1px solid var(--bd2);border-radius:999px;background:rgba(255,255,255,.03)}
+.rec i{width:8px;height:8px;border-radius:50%;background:#FF5A4F;animation:rec 1.8s infinite}
+@keyframes rec{0%{box-shadow:0 0 0 0 rgba(255,90,79,.55)}70%,100%{box-shadow:0 0 0 10px rgba(255,90,79,0)}}
+.hero h1{font-size:clamp(40px,7.4vw,92px);line-height:1.22;padding-bottom:.08em;margin:18px auto 14px;letter-spacing:-.015em;text-wrap:balance;background:linear-gradient(180deg,#fff 30%,#F7C46A 130%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.hero .sub{font-size:clamp(16px,1.9vw,20px);max-width:660px;margin-bottom:34px;text-wrap:pretty}
+.tl{margin:0 auto 30px;max-width:980px;border:1px solid var(--bd);border-radius:22px;background:linear-gradient(180deg,#10203A,#0C1829);box-shadow:var(--sh);overflow:hidden;direction:ltr;text-align:start}
+.tl .tb2{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.025)}
+.tl .tb2 i{width:10px;height:10px;border-radius:50%;background:#FF5A4F}.tl .tb2 i:nth-child(2){background:#F2A93B}.tl .tb2 i:nth-child(3){background:#2ED47A}
+.tl .tb2 span{margin-inline-start:10px;font:600 11px Montserrat,sans-serif;letter-spacing:.2em;color:var(--mu)}
+.tl .tk{position:relative;padding:8px 16px 18px}
+.tl .tr{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:12px;margin-top:10px}
+.tl .tr b{font:600 13px Creva,sans-serif;color:var(--mu);direction:rtl;text-align:left}
+.tl .ln{position:relative;height:30px;border-radius:8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 10%)}
+.tl .cl{position:absolute;top:0;height:100%;border-radius:8px}
+.tl .a{background:#F2A93B}.tl .b{background:#F7C46A}.tl .c{background:#2EA8D4}.tl .d{background:#7CCBE6}
+.tl .ph{position:absolute;top:0;bottom:0;left:100px;width:2px;background:#F2A93B;box-shadow:0 0 22px 3px rgba(242,169,59,.6);animation:sweep 9s linear infinite;z-index:2}
+.tl .ph::before{content:"";position:absolute;top:0;left:-7px;border:8px solid transparent;border-top:12px solid #F2A93B;border-bottom:0}
+@keyframes sweep{from{left:100px}to{left:calc(100% - 20px)}}
+.chips{gap:9px;margin-bottom:20px}
+.chip{padding:8px 18px;font-size:14px;background:rgba(255,255,255,.04);transition:border-color .15s,color .15s,transform .15s}
+.chip:hover{color:var(--tx);border-color:var(--bd2);transform:translateY(-1px)}
+.chip.on{background:rgba(242,169,59,.12)}
+.bar.clap{display:block;max-width:980px;padding:0;overflow:hidden;border:2px solid rgba(244,242,238,.88);border-radius:22px;background:#0F1D33;box-shadow:var(--sh);transform:rotate(-.5deg);text-align:start}
+.clap .cs{height:30px;background:repeating-linear-gradient(115deg,#F4F2EE 0 26px,#0B1524 26px 52px);border-bottom:2px solid rgba(244,242,238,.88)}
+.clap .cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+.clap .fl{display:block;margin:0;padding:14px 20px;border-inline-start:1px solid var(--bd2)}
+.clap .fl span{display:block;font:700 12px Creva,sans-serif;color:var(--c);letter-spacing:.04em}
+.clap .fl input,.clap .fl select{background:transparent;border:0;border-radius:0;padding:6px 0 0;font:600 17px Creva,sans-serif;box-shadow:none}
+.clap .fl:focus-within{background:rgba(242,169,59,.07)}
+.clap .btn{border-radius:0;font-size:18px;padding:0 38px;box-shadow:none;min-height:84px}
+.tkw{margin:56px calc(50% - 50vw) 0;padding:18px 0;border-block:1px solid var(--bd);background:rgba(255,255,255,.02);overflow:hidden}
+.tkr{display:flex;direction:ltr;width:max-content;font:600 22px Creva,sans-serif;color:var(--mu);animation:tk 50s linear infinite}
+.tkr span{display:flex;align-items:center}.tkr span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--p);margin-inline:34px}
+@keyframes tk{to{transform:translateX(-25%)}}
+/* markets */
+.bt{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:16px;margin-top:26px}
+.bt .card{padding:28px}.bt .m1{grid-column:span 6;grid-row:span 2;display:flex;flex-direction:column;align-items:flex-start;border-color:rgba(242,169,59,.45);background:radial-gradient(500px 300px at 100% 0,rgba(242,169,59,.16),transparent 70%),var(--card)}
+.bt .m1 h3{font-size:34px}.bt .m1 p{font-size:17px;max-width:420px;flex:1}.bt .m1 .btn{margin-top:22px}.mc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.mc span{border:1px solid var(--bd2);border-radius:999px;padding:5px 15px;font-size:13px;font-weight:600;color:var(--mu);background:rgba(255,255,255,.04)}
+.bt .m2{grid-column:span 4}.bt .m3,.bt .m4{grid-column:span 2}
+.ic{width:54px;height:54px;border-radius:16px;background:rgba(242,169,59,.12);border:1px solid rgba(242,169,59,.3);color:var(--c);margin-bottom:6px}.ic svg{width:26px;height:26px}
+.card h3{font-size:20px;margin:12px 0 4px}
+.soon{font-size:11px;font-weight:700;padding:1px 9px;border-radius:999px;vertical-align:middle}
+/* how: film strip */
+.film{margin-top:26px;border:1px solid var(--bd);border-radius:24px;background:#0D1A2E;overflow:hidden}
+.film::before,.film::after{content:"";display:block;height:18px;background:repeating-linear-gradient(90deg,rgba(242,169,59,.28) 0 22px,transparent 22px 44px)}
+.hw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.hs{padding:30px 30px 34px;border-inline-start:1px solid var(--bd)}.hs:first-child{border-inline-start:0}
+.hs .st{width:auto;height:auto;background:none;color:var(--p);display:block;font:700 56px/1 Montserrat,sans-serif;letter-spacing:-.02em}
+.hs h3{font-size:22px;margin:16px 0 6px}
+/* pros */
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.grid{gap:20px}.g3{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.pc{padding:0;overflow:hidden}
+.pcv{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.pcv::before,.pcv::after{content:"";position:absolute;inset-inline:0;height:12px;background:repeating-linear-gradient(90deg,rgba(11,21,36,.55) 0 14px,transparent 14px 30px)}.pcv::before{top:0}.pcv::after{bottom:0}
+.pcv.g0{background:linear-gradient(135deg,#7a4a0c,#F2A93B 140%)}.pcv.g1{background:linear-gradient(135deg,#123452,#2EA8D4 140%)}.pcv.g2{background:linear-gradient(135deg,#3a2a52,#F7C46A 150%)}
+.pci{font:700 68px/1 Creva,sans-serif;color:rgba(255,255,255,.92);text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.pcv .vb{position:absolute;top:20px;inset-inline-start:16px;margin:0;background:var(--p);color:#0B1524;border:0;font-weight:700;font-size:12px;padding:3px 12px;border-radius:999px;z-index:1}
+.pcb{padding:18px 22px 22px}.pcb b{font-size:20px}
+.emp{grid-column:1/-1;text-align:center;padding:44px}
+/* cta, footer, fab */
+.cta{position:relative;overflow:hidden;border-radius:30px;padding:64px 24px}
+.cta::after{content:"";position:absolute;inset-inline:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,rgba(11,21,36,.22) 0 22px,transparent 22px 44px)}
+.cta h2{font-size:clamp(26px,4vw,44px)}.cta div{font-size:18px}.cta .btn{padding:15px 38px;font-size:17px;box-shadow:0 14px 34px -14px rgba(0,0,0,.6)}
+footer{padding:30px 0 40px;background:rgba(255,255,255,.015)}
+.sup-fab{display:flex;align-items:center;gap:8px;padding:11px 18px}.sup-fab svg{width:18px;height:18px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.bt{grid-template-columns:repeat(2,minmax(0,1fr))}.bt .m1{grid-column:1/-1}.bt .m2{grid-column:1/-1}.bt .m3,.bt .m4{grid-column:span 1}.hw{grid-template-columns:1fr}.hs{border-inline-start:0;border-top:1px solid var(--bd)}.hs:first-child{border-top:0}.clap .cg{grid-template-columns:1fr 1fr}.clap .fl:nth-child(2){border-inline-end:0}.clap .btn{grid-column:1/-1;min-height:60px}.clap .fl{border-top:1px solid var(--bd2)}.clap .fl:first-child{border-top:0}.clap .fl:nth-child(2){border-top:0}}
+@media(max-width:600px){.w{padding:0 16px}section{margin:64px 0}.hero h1{margin-top:18px}.tl .tr{grid-template-columns:50px 1fr;gap:8px}.tl .tr b{font-size:11px}.tl .ln{height:24px}.tl .ph{left:64px}@keyframes sweep{from{left:64px}to{left:calc(100% - 16px)}}.bt .card{padding:22px}.bt .m1 h3{font-size:28px}.pci{font-size:56px}.cta{padding:44px 18px}.tkr{font-size:18px}.tkw{margin-top:40px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.tl .ph,.tkr,.rec i{animation:none}}
 </style>
 </head>
 <body>
 <header><div class="w">
 <a class="logo" href="#/" aria-label="CREVA"><svg xmlns="http://www.w3.org/2000/svg" viewBox="16 6 590 188" role="img" aria-label="CREVA"><defs><linearGradient id="h1" gradientUnits="userSpaceOnUse" x1="30" y1="20" x2="170" y2="180"><stop offset="0" stop-color="#F2A93B"/><stop offset="1" stop-color="#F7C46A"/></linearGradient><linearGradient id="h2" gradientUnits="userSpaceOnUse" x1="88" y1="74" x2="134" y2="126"><stop offset="0" stop-color="#F7C46A"/><stop offset="1" stop-color="#F7C46A"/></linearGradient></defs><path d="M162.35 64 L100 28 L37.65 64 L37.65 136 L100 172 L162.35 136" fill="none" stroke="url(#h1)" stroke-width="34" stroke-linejoin="round"/><path d="M88.00 74.00 L88.00 126.00 L134.00 100.00 Z" fill="url(#h2)" stroke="url(#h2)" stroke-width="10" stroke-linejoin="round"/><g transform="translate(198 62.5) scale(1.25)"><path fill="currentColor" fill-rule="evenodd" d="M52.29 50.07 L51.21 51.21 L50.07 52.29 L48.88 53.31 L47.63 54.27 L46.34 55.16 L45.00 55.98 L43.62 56.73 L42.20 57.41 L40.75 58.01 L39.27 58.53 L37.76 58.98 L36.24 59.34 L34.69 59.63 L33.14 59.84 L31.57 59.96 L30.00 60.00 L28.43 59.96 L26.86 59.84 L25.31 59.63 L23.76 59.34 L22.24 58.98 L20.73 58.53 L19.25 58.01 L17.80 57.41 L16.38 56.73 L15.00 55.98 L13.66 55.16 L12.37 54.27 L11.12 53.31 L9.93 52.29 L8.79 51.21 L7.71 50.07 L6.69 48.88 L5.73 47.63 L4.84 46.34 L4.02 45.00 L3.27 43.62 L2.59 42.20 L1.99 40.75 L1.47 39.27 L1.02 37.76 L0.66 36.24 L0.37 34.69 L0.16 33.14 L0.04 31.57 L0.00 30.00 L0.04 28.43 L0.16 26.86 L0.37 25.31 L0.66 23.76 L1.02 22.24 L1.47 20.73 L1.99 19.25 L2.59 17.80 L3.27 16.38 L4.02 15.00 L4.84 13.66 L5.73 12.37 L6.69 11.12 L7.71 9.93 L8.79 8.79 L9.93 7.71 L11.12 6.69 L12.37 5.73 L13.66 4.84 L15.00 4.02 L16.38 3.27 L17.80 2.59 L19.25 1.99 L20.73 1.47 L22.24 1.02 L23.76 0.66 L25.31 0.37 L26.86 0.16 L28.43 0.04 L30.00 0.00 L31.57 0.04 L33.14 0.16 L34.69 0.37 L36.24 0.66 L37.76 1.02 L39.27 1.47 L40.75 1.99 L42.20 2.59 L43.62 3.27 L45.00 4.02 L46.34 4.84 L47.63 5.73 L48.88 6.69 L50.07 7.71 L51.21 8.79 L52.29 9.93 L44.49 16.95 L43.79 16.21 L43.05 15.51 L42.27 14.85 L41.46 14.22 L40.62 13.65 L39.75 13.11 L38.85 12.63 L37.93 12.19 L36.99 11.80 L36.03 11.45 L35.05 11.16 L34.05 10.93 L33.05 10.74 L32.04 10.61 L31.02 10.53 L30.00 10.50 L28.98 10.53 L27.96 10.61 L26.95 10.74 L25.95 10.93 L24.95 11.16 L23.97 11.45 L23.01 11.80 L22.07 12.19 L21.15 12.63 L20.25 13.11 L19.38 13.65 L18.54 14.22 L17.73 14.85 L16.95 15.51 L16.21 16.21 L15.51 16.95 L14.85 17.73 L14.22 18.54 L13.65 19.38 L13.11 20.25 L12.63 21.15 L12.19 22.07 L11.80 23.01 L11.45 23.97 L11.16 24.95 L10.93 25.95 L10.74 26.95 L10.61 27.96 L10.53 28.98 L10.50 30.00 L10.53 31.02 L10.61 32.04 L10.74 33.05 L10.93 34.05 L11.16 35.05 L11.45 36.03 L11.80 36.99 L12.19 37.93 L12.63 38.85 L13.11 39.75 L13.65 40.62 L14.22 41.46 L14.85 42.27 L15.51 43.05 L16.21 43.79 L16.95 44.49 L17.73 45.15 L18.54 45.78 L19.38 46.35 L20.25 46.89 L21.15 47.37 L22.07 47.81 L23.01 48.20 L23.97 48.55 L24.95 48.84 L25.95 49.07 L26.95 49.26 L27.96 49.39 L28.98 49.47 L30.00 49.50 L31.02 49.47 L32.04 49.39 L33.05 49.26 L34.05 49.07 L35.05 48.84 L36.03 48.55 L36.99 48.20 L37.93 47.81 L38.85 47.37 L39.75 46.89 L40.62 46.35 L41.46 45.78 L42.27 45.15 L43.05 44.49 L43.79 43.79 L44.49 43.05 Z"/><path fill="currentColor" fill-rule="evenodd" d="M74.00 0.00 L96.00 0.00 L96.00 0.00 L97.93 0.10 L99.85 0.40 L101.72 0.91 L103.52 1.60 L105.25 2.48 L106.87 3.53 L108.38 4.75 L109.75 6.12 L110.97 7.63 L112.02 9.25 L112.90 10.98 L113.59 12.78 L114.10 14.65 L114.40 16.57 L114.50 18.50 L114.40 20.43 L114.10 22.35 L113.59 24.22 L112.90 26.02 L112.02 27.75 L110.97 29.37 L109.75 30.88 L108.38 32.25 L106.87 33.47 L105.25 34.52 L103.52 35.40 L101.72 36.09 L99.85 36.60 L97.93 36.90 L96.00 37.00 L96.00 37.00 L74.00 37.00 Z M84.50 10.50 L96.00 10.50 L96.00 10.50 L96.84 10.54 L97.66 10.67 L98.47 10.89 L99.25 11.19 L100.00 11.57 L100.70 12.03 L101.35 12.55 L101.95 13.15 L102.47 13.80 L102.93 14.50 L103.31 15.25 L103.61 16.03 L103.83 16.84 L103.96 17.66 L104.00 18.50 L103.96 19.34 L103.83 20.16 L103.61 20.97 L103.31 21.75 L102.93 22.50 L102.47 23.20 L101.95 23.85 L101.35 24.45 L100.70 24.97 L100.00 25.43 L99.25 25.81 L98.47 26.11 L97.66 26.33 L96.84 26.46 L96.00 26.50 L96.00 26.50 L84.50 26.50 Z M74.00 37.00 L84.50 37.00 L84.50 60.00 L74.00 60.00 Z"/><path fill="currentColor" d="M91.00 34.00 L103.00 34.00 L119.00 60.00 L107.00 60.00 Z"/><path fill="currentColor" fill-rule="evenodd" d="M139.00 0.00 L174.00 0.00 L174.00 10.50 L149.50 10.50 L149.50 24.75 L170.00 24.75 L170.00 35.25 L149.50 35.25 L149.50 49.50 L174.00 49.50 L174.00 60.00 L139.00 60.00 Z"/><path fill="currentColor" fill-rule="evenodd" d="M194.00 0.00 L206.50 0.00 L221.00 41.40 L235.50 0.00 L248.00 0.00 L227.00 60.00 L215.00 60.00 Z"/><path fill="currentColor" fill-rule="evenodd" d="M268.00 60.00 L289.00 0.00 L301.00 0.00 L322.00 60.00 L309.50 60.00 L295.00 18.60 L280.50 60.00 Z"/><path fill="currentColor" d="M275.70 38.00 L314.30 38.00 L317.45 47.00 L272.55 47.00 Z"/></g></svg></a>
 <nav><a href="#/">الأقسام</a><a href="#/how">كيف نعمل</a><a href="#/pros">المحترفون</a></nav>
-<a class="btn o" href="#/join" data-ckb="بەشداربە" data-en="Join">انضم كمحترف</a>
+<a class="btn" href="#/join" data-ckb="بەشداربە" data-en="Join">انضم كمحترف</a>
 <a class="btn o" href="#/login" id="acc">دخول</a>
 <select class="lgb" id="lg" data-nt aria-label="Language"><option value="ar">عربي</option><option value="ckb">کوردی</option><option value="en">English</option></select>
 </div></header>
@@ -135,7 +230,7 @@ footer{border-top:1px solid var(--bd);padding:22px 0 30px;color:var(--mu);font-s
 </section>
 <main class="w" id="app"><h1>ماذا تحتاج اليوم؟</h1><p class="sub">فريقك الإبداعي بنقرة. مصورون ومونتيرون ومصممون وفرق إنتاج ومعدات، في مكان واحد وفي كل محافظات العراق.</p><div class="chips"><button class="chip on" onclick="S.cat='تصوير';route()">تصوير</button><button class="chip" onclick="S.cat='مونتاج';route()">مونتاج</button><button class="chip" onclick="S.cat='تصميم';route()">تصميم</button><button class="chip" onclick="S.cat='درون';route()">درون</button><button class="chip" onclick="S.cat='صوت';route()">صوت</button><button class="chip" onclick="S.cat='تأجير معدات';route()">تأجير معدات</button></div><div class="bar"><select id="hg" aria-label="المحافظة"><option value="">كل المحافظات</option><option>بغداد</option><option>البصرة</option><option>أربيل</option><option>النجف</option><option>كربلاء</option><option>الموصل</option><option>السليمانية</option><option>كركوك</option></select><input id="hd" type="date" aria-label="التاريخ"><input id="hb" placeholder="الميزانية (د.ع)" inputmode="numeric" aria-label="الميزانية"><button class="btn" onclick="S.gov=$('#hg').value;location.hash='#/pros'">ابحث عن فريقي</button></div><section><h2>أربعة أسواق في منصة واحدة</h2><p class="mu">كل ما يحتاجه مشروعك الإعلامي، من الفكرة حتى التسليم.</p><div class="grid"><a class="card" href="#/pros"><div class="ic">👥</div><h3>الخدمات</h3><p class="mu">احجز محترفاً بباقة واضحة وسعر معروف.</p></a><div class="card"><div class="ic">🎥</div><h3>المعدات<span class="soon">قريباً</span></h3><p class="mu">كاميرات وعدسات وإضاءة واستوديوهات للإيجار.</p></div><a class="card" href="#/request"><div class="ic">💼</div><h3>المشاريع<span class="soon">قريباً</span></h3><p class="mu">انشر طلبك واستلم عروض الأسعار ثم قارن.</p></a><div class="card"><div class="ic">🪪</div><h3>الوظائف<span class="soon">قريباً</span></h3><p class="mu">عمل حر وعقود إنتاج وفرص دائمة.</p></div></div></section><section><h2>كيف نعمل</h2><p class="mu">ثلاث خطوات من الطلب إلى الملفات النهائية.</p><div class="grid"><div class="card"><div class="st">1</div><h3>صف احتياجك</h3><p class="mu">حدد نوع المشروع والمحافظة والتاريخ والميزانية.</p></div><div class="card"><div class="st">2</div><h3>قارن واختر</h3><p class="mu">راجع أعمال المحترفين ثم احجز بعربون 10% من الأجر.</p></div><div class="card"><div class="st">3</div><h3>استلم عملك</h3><p class="mu">تابع المشروع واستلم الملفات وقيّم التجربة.</p></div></div></section><section><h2>محترفون مميزون</h2><p class="mu">أمثلة توضيحية للشكل النهائي للبطاقات.</p><div class="grid"><a class="card pro" href="#/pro/1"><div class="top"><div class="av">أ</div><div><b>أحمد الساعدي</b><span class="vb">موثق</span><div class="mu">مصور أعراس - بغداد - 8 سنوات خبرة</div></div></div><div class="row"><span>★ 4.9</span><span>من 250 ألف د.ع</span></div></a><a class="card pro" href="#/pro/2"><div class="top"><div class="av">س</div><div><b>سارة الحيدري</b><span class="vb">موثق</span><div class="mu">مونتيرة فيديو - البصرة - 5 سنوات خبرة</div></div></div><div class="row"><span>★ 4.8</span><span>من 100 ألف د.ع</span></div></a><a class="card pro" href="#/pro/3"><div class="top"><div class="av">ع</div><div><b>علي كريم</b><div class="mu">مصور درون - أربيل - 4 سنوات خبرة</div></div></div><div class="row"><span>★ 4.7</span><span>من 150 ألف د.ع</span></div></a></div></section><section class="cta"><h2>هل أنت مصور أو مونتير أو صاحب استوديو؟</h2><div>أنشئ ملف أعمالك على CREVA ودع العملاء يجدونك.</div><a class="btn" href="#/join">سجّل كمحترف</a></section></main>
 <noscript><p class="w mu">للتصفح التفاعلي افتح الرابط في متصفح Safari أو Chrome.</p></noscript>
-<footer><div class="w" style="text-align:center"><div>CREVA، حيث تلتقي الموهبة بالفرصة. سوق المواهب والمعدات الإعلامية في العراق.</div><div style="margin-top:8px"><a href="#/support" style="text-decoration:underline">الدعم</a> · <a href="#/terms" style="text-decoration:underline">الشروط والخصوصية</a></div></div></footer><a class="sup-fab" href="#/support" aria-label="الدعم">💬 الدعم</a>
+<footer><div class="w" style="text-align:center"><div>CREVA، حيث تلتقي الموهبة بالفرصة. سوق المواهب والمعدات الإعلامية في العراق.</div><div style="margin-top:8px"><a href="#/support" style="text-decoration:underline">الدعم</a> · <a href="#/terms" style="text-decoration:underline">الشروط والخصوصية</a></div></div></footer><a class="sup-fab" href="#/support" aria-label="الدعم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.4A8 8 0 1121 12z"/></svg>الدعم</a>
 <div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
@@ -177,21 +272,28 @@ function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){retur
 var $=function(s){return document.querySelector(s)};
 function toast(t){var e=$('#toast');e.textContent=t;e.className='s';setTimeout(function(){e.className=''},6000)}
 function opts(a,all){return (all?'<option value="">'+all+'</option>':'')+a.map(function(x){return '<option value="'+esc(x)+'">'+x+'</option>'}).join('')}
-function card(p){return '<a class="card pro" href="#/pro/'+p.id+'"><div class="top"><div class="av">'+ini(p)+'</div><div><b>'+p.n+'</b>'+(p.v?'<span class="vb">موثق</span>':'')+'<div class="mu">'+p.s+' - '+p.g+' - '+p.y+' سنوات خبرة</div></div></div><div class="row"><span>'+(p.r?'★ '+p.r:'جديد')+'</span><span>'+(p.p?'من '+p.p+' ألف د.ع':'السعر حسب الاتفاق')+'</span></div></a>'}
+function hu(id){var s=0,t=String(id);for(var i=0;i<t.length;i++)s+=t.charCodeAt(i);return s%3}
+function card(p){return '<a class="card pro pc" href="#/pro/'+p.id+'"><div class="pcv g'+hu(p.id)+'"><span class="pci">'+ini(p)+'</span>'+(p.v?'<span class="vb">موثق</span>':'')+'</div><div class="pcb"><b>'+p.n+'</b><div class="mu">'+p.s+' - '+p.g+' - '+p.y+' سنوات خبرة</div><div class="row"><span>'+(p.r?'★ '+p.r:'جديد')+'</span><span>'+(p.p?'من '+p.p+' ألف د.ع':'السعر حسب الاتفاق')+'</span></div></div></a>'}
+var IC={u:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6"/><path d="M16 4.8a3.4 3.4 0 010 6.4M18 14.6c2 .6 3.1 2.4 3.5 5.4"/></svg>',c:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg>',b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3 13h18"/></svg>',j:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.5-1.7 1.7-2.5 3.2-2.5s2.7.8 3.2 2.5M15 10h3.5M15 13.5h2.5"/></svg>',ch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.4A8 8 0 1121 12z"/></svg>'};
+function tl(){var tr=[['تصوير',[[0,30,'a'],[34,24,'b'],[62,32,'a']]],['مونتاج',[[10,34,'c'],[48,24,'d']]],['درون',[[3,22,'b'],[58,34,'a']]],['صوت',[[0,44,'d'],[48,30,'c']]]];
+return '<div class="tl" aria-hidden="true"><div class="tb2"><i></i><i></i><i></i><span>CREVA · TIMELINE</span></div><div class="tk"><div class="ph"></div>'+tr.map(function(r){return '<div class="tr"><b>'+r[0]+'</b><div class="ln">'+r[1].map(function(c){return '<span class="cl '+c[2]+'" style="left:'+c[0]+'%;width:'+c[1]+'%"></span>'}).join('')+'</div></div>'}).join('')+'</div></div>'}
 function home(){
-return '<h1>'+T('home_title','ماذا تحتاج اليوم؟')+'</h1><p class="sub">'+T('home_sub','فريقك الإبداعي بنقرة. مصورون ومونتيرون ومصممون وفرق إنتاج ومعدات، في مكان واحد وفي كل محافظات العراق.')+'</p>'+
+var tk=MAINC.map(function(c){return '<span>'+c+'</span>'}).join('');
+return '<div class="hero"><div class="rec" dir="ltr" aria-hidden="true"><i></i>REC · IRAQ</div><h1>'+T('home_title','ماذا تحتاج اليوم؟')+'</h1><p class="sub">'+T('home_sub','فريقك الإبداعي بنقرة. مصورون ومونتيرون ومصممون وفرق إنتاج ومعدات، في مكان واحد وفي كل محافظات العراق.')+'</p>'+tl()+
 '<div class="chips">'+MAINC.map(function(c){return '<button class="chip'+(S.cat==c?' on':'')+'" onclick="S.cat=\''+c+'\';S.sub=\'\';route()">'+c+'</button>'}).join('')+'</div>'+(subsOf(S.cat).length?'<div class="chips sub2">'+[['','الكل']].concat(subsOf(S.cat).map(function(x){return [x,x]})).map(function(x){return '<button class="chip'+((S.sub||'')==x[0]?' on':'')+'" onclick="S.sub=\''+x[0]+'\';route()">'+x[1]+'</button>'}).join('')+'</div>':'')+
-'<div class="bar"><select id="hg" aria-label="المحافظة">'+opts(GOV,'كل المحافظات')+'</select><input id="hd" type="date" aria-label="التاريخ"><input id="hb" placeholder="الميزانية (د.ع)" inputmode="numeric" aria-label="الميزانية"><button class="btn" onclick="S.gov=$(\'#hg\').value;S.f=S.sub&&subsOf(S.cat).indexOf(S.sub)>=0?S.cat+\' - \'+S.sub:S.cat;S.b=+$(\'#hb\').value||0;location.hash=\'#/pros\'">ابحث عن فريقي</button></div>'+
-'<section class="mk"><div class="mk-bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="fs t"></i><i class="fs b"></i><svg class="ln" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="30"/><path d="M100 8L132 70M192 100L130 132M100 192L68 130M8 100L70 68M163 35L130 70M163 165L130 130M37 165L70 130M37 35L70 70"/></svg></div><h2>'+T('markets_title','أربعة أسواق في منصة واحدة')+'</h2><p class="mu">'+T('markets_sub','كل ما يحتاجه مشروعك الإعلامي، من الفكرة حتى التسليم.')+'</p><div class="grid">'+
-'<a class="card" href="#/pros"><div class="ic">👥</div><h3>الخدمات</h3><p class="mu">احجز محترفاً بباقة واضحة وسعر معروف.</p></a>'+
-'<div class="card"><div class="ic">🎥</div><h3>المعدات<span class="soon">قريباً</span></h3><p class="mu">كاميرات وعدسات وإضاءة واستوديوهات للإيجار.</p></div>'+
-'<a class="card" href="#/request"><div class="ic">💼</div><h3>المشاريع<span class="soon">قريباً</span></h3><p class="mu">انشر طلبك واستلم عروض الأسعار ثم قارن.</p></a>'+
-'<div class="card"><div class="ic">🪪</div><h3>الوظائف<span class="soon">قريباً</span></h3><p class="mu">عمل حر وعقود إنتاج وفرص دائمة.</p></div></div></section>'+
+'<div class="bar clap"><div class="cs" aria-hidden="true"></div><div class="cg"><label class="fl"><span>المحافظة</span><select id="hg" aria-label="المحافظة">'+opts(GOV,'كل المحافظات')+'</select></label><label class="fl"><span>التاريخ</span><input id="hd" type="date" aria-label="التاريخ"></label><label class="fl"><span>الميزانية</span><input id="hb" placeholder="الميزانية (د.ع)" inputmode="numeric" aria-label="الميزانية"></label><button class="btn" onclick="S.gov=$(\'#hg\').value;S.f=S.sub&&subsOf(S.cat).indexOf(S.sub)>=0?S.cat+\' - \'+S.sub:S.cat;S.b=+$(\'#hb\').value||0;location.hash=\'#/pros\'">ابحث عن فريقي</button></div></div></div>'+
+'<div class="tkw" aria-hidden="true"><div class="tkr">'+tk+tk+tk+tk+'</div></div>'+
+'<section class="mk rv"><div class="mk-bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="fs t"></i><i class="fs b"></i><svg class="ln" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="30"/><path d="M100 8L132 70M192 100L130 132M100 192L68 130M8 100L70 68M163 35L130 70M163 165L130 130M37 165L70 130M37 35L70 70"/></svg></div><h2>'+T('markets_title','أربعة أسواق في منصة واحدة')+'</h2><p class="mu">'+T('markets_sub','كل ما يحتاجه مشروعك الإعلامي، من الفكرة حتى التسليم.')+'</p><div class="bt">'+
+'<a class="card m1" href="#/pros"><div class="ic">'+IC.u+'</div><h3>الخدمات</h3><p class="mu">احجز محترفاً بباقة واضحة وسعر معروف.</p><div class="mc" aria-hidden="true">'+MAINC.slice(0,6).map(function(c){return '<span>'+c+'</span>'}).join('')+'</div><span class="btn">ابحث عن فريقي</span></a>'+
+'<div class="card m2"><div class="ic">'+IC.c+'</div><h3>المعدات<span class="soon">قريباً</span></h3><p class="mu">كاميرات وعدسات وإضاءة واستوديوهات للإيجار.</p></div>'+
+'<a class="card m3" href="#/request"><div class="ic">'+IC.b+'</div><h3>المشاريع<span class="soon">قريباً</span></h3><p class="mu">انشر طلبك واستلم عروض الأسعار ثم قارن.</p></a>'+
+'<div class="card m4"><div class="ic">'+IC.j+'</div><h3>الوظائف<span class="soon">قريباً</span></h3><p class="mu">عمل حر وعقود إنتاج وفرص دائمة.</p></div></div></section>'+
 how()+
-'<section><button class="acc" aria-expanded="'+(!!S.lpOpen)+'" aria-controls="lp" onclick="togLP(this)"><span><b>'+(sb?'أحدث المحترفين':'محترفون مميزون')+'</b><small>'+(sb?'اضغط لعرض المحترفين الذين اعتمدهم فريق CREVA':'أمثلة توضيحية للشكل النهائي للبطاقات')+'</small></span><span class="cnt">'+L().length+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="lp" class="lp"'+(S.lpOpen?'':' hidden')+'><div class="grid">'+(L().slice(0,6).map(card).join('')||'<div class="card mu">سيظهر المحترفون المعتمدون هنا قريباً.</div>')+'</div><a class="btn o" href="#/pros" style="margin-top:16px">عرض كل المحترفين</a></div></section>'+
-'<section class="cta"><h2>هل أنت مصور أو مونتير أو صاحب استوديو؟</h2><div>أنشئ ملف أعمالك على CREVA ودع العملاء يجدونك.</div><a class="btn" href="#/join">سجّل كمحترف</a></section>'}
-function how(){return '<section><h2>'+T('how_title','كيف نعمل')+'</h2><p class="mu">'+T('how_sub','ثلاث خطوات من الطلب إلى الملفات النهائية.')+'</p><div class="grid">'+
-[['صف احتياجك','حدد نوع المشروع والمحافظة والتاريخ والميزانية.'],['قارن واختر','راجع أعمال المحترفين ثم احجز بعربون '+DEP+'% من الأجر.'],['استلم عملك','تابع المشروع واستلم الملفات وقيّم التجربة.']].map(function(x,i){return '<div class="card"><div class="st">'+(i+1)+'</div><h3>'+x[0]+'</h3><p class="mu">'+x[1]+'</p></div>'}).join('')+'</div></section>'}
+'<section class="rv"><div class="sh"><div><h2>'+(sb?'أحدث المحترفين':'محترفون مميزون')+'</h2><p class="mu">'+(sb?'المحترفون الذين اعتمدهم فريق CREVA':'أمثلة توضيحية للشكل النهائي للبطاقات')+'</p></div><a class="btn o" href="#/pros">عرض كل المحترفين</a></div><div class="grid g3">'+(L().slice(0,6).map(card).join('')||'<div class="card mu emp">سيظهر المحترفون المعتمدون هنا قريباً.</div>')+'</div></section>'+
+'<section class="cta rv"><h2>هل أنت مصور أو مونتير أو صاحب استوديو؟</h2><div>أنشئ ملف أعمالك على CREVA ودع العملاء يجدونك.</div><a class="btn" href="#/join">سجّل كمحترف</a></section>'}
+function how(){return '<section class="rv"><h2>'+T('how_title','كيف نعمل')+'</h2><p class="mu">'+T('how_sub','ثلاث خطوات من الطلب إلى الملفات النهائية.')+'</p><div class="film"><div class="hw">'+
+[['صف احتياجك','حدد نوع المشروع والمحافظة والتاريخ والميزانية.'],['قارن واختر','راجع أعمال المحترفين ثم احجز بعربون '+DEP+'% من الأجر.'],['استلم عملك','تابع المشروع واستلم الملفات وقيّم التجربة.']].map(function(x,i){return '<div class="hs"><div class="st">0'+(i+1)+'</div><h3>'+x[0]+'</h3><p class="mu">'+x[1]+'</p></div>'}).join('')+'</div></div></section>'}
+function rvInit(){var els=document.querySelectorAll('#app .rv');if(!('IntersectionObserver' in window)){for(var i=0;i<els.length;i++)els[i].classList.add('in');return}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -6% 0px'});for(var j=0;j<els.length;j++)io.observe(els[j])}
 function pros(){
 var l=L().filter(function(p){return (!S.f||p.c==S.f||(p.c.indexOf(S.f+' - ')==0))&&(!S.gov||p.g==S.gov)&&(!S.b||!p.p||p.p*1000<=S.b)});
 return '<section style="margin-top:36px"><h2>المحترفون</h2><div class="bar" style="margin:14px 0"><select id="fc" onchange="S.f=this.value;S.b=0;route()" aria-label="التخصص">'+opts(CATF,'كل التخصصات')+'</select><select id="fg" onchange="S.gov=this.value;route()" aria-label="المحافظة">'+opts(GOV,'كل المحافظات')+'</select></div><div class="grid">'+
@@ -324,7 +426,7 @@ function terms(){return '<div class="fm card" style="max-width:760px;line-height
 function route(){
 var h=location.hash.replace('#/',''),a=h.split('/'),v;
 if(a[0]=='pros')v=pros();else if(a[0]=='pro')v=pro(a[1]);else if(a[0]=='join')v=join();else if(a[0]=='request')v=req(a[1]);else if(a[0]=='admin')v=adm();else if(a[0]=='login')v=login();else if(a[0]=='newpw')v=newpw();else if(a[0]=='works')v=works();else if(a[0]=='book')v=book(a[1]);else if(a[0]=='bookings')v=bookings();else if(a[0]=='terms')v=terms();else if(a[0]=='support')v=support();else if(a[0]=='how')v='<div style="margin-top:36px">'+how()+'</div>';else v=home();
-$('#app').innerHTML=v;introSync(a);if(a[0]=='login'&&!U){TSW=null;TOK='';renderTs()}var fc=$('#fc'),fg=$('#fg'),hg=$('#hg');if(fc)fc.value=S.f||'';if(fg)fg.value=S.gov||'';if(hg)hg.value=S.gov||'';
+$('#app').innerHTML=v;introSync(a);rvInit();if(a[0]=='login'&&!U){TSW=null;TOK='';renderTs()}var fc=$('#fc'),fg=$('#fg'),hg=$('#hg');if(fc)fc.value=S.f||'';if(fg)fg.value=S.gov||'';if(hg)hg.value=S.gov||'';
 var fr=$('#app form');if(a[0]=='request'&&S.rp&&fr){var q=L().filter(function(x){return x.id==S.rp})[0];if(q){fr.t.value=q.c;fr.g.value=q.g}}
 var c=$('#fc'),g=$('#fg');if(c)c.value=S.f;if(g)g.value=S.gov;
 }
@@ -342,7 +444,7 @@ var o=document.getElementById('adl');if(o)o.remove();
 if(sb){sb.auth.getSession().then(function(r){sess(r.data.session)});sb.auth.onAuthStateChange(function(e,x){setTimeout(function(){sess(x);if(e=='PASSWORD_RECOVERY')location.hash='#/newpw'},0)})}
 else setTimeout(function(){toast('الموقع غير متصل بقاعدة البيانات: ضع رابط Supabase والمفتاح في أول كود الصفحة')},700);
 </script>
-<script src="lang-en.js?v=4"></script>
-<script src="lang.js?v=5"></script>
+<script src="lang-en.js?v=5"></script>
+<script src="lang.js?v=6"></script>
 </body>
 </html>
