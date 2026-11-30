@@ -30,7 +30,7 @@ var D={
 'صف احتياجك':'Describe your need','حدد نوع المشروع والمحافظة والتاريخ والميزانية.':'Choose the project type, governorate, date and budget.',
 'قارن واختر':'Compare and choose','استلم عملك':'Receive your work',
 'تابع المشروع واستلم الملفات وقيّم التجربة.':'Follow the project, receive the files and rate the experience.',
-'المحترفون الذين اعتمدهم فريق CREVA':'Professionals approved by the CREVA team','الميزانية':'Budget','أحدث المحترفين':'Latest professionals','محترفون مميزون':'Featured professionals',
+'المحترفون الذين اعتمدهم فريق CREVA':'Professionals approved by the CREVA team','الميزانية':'Budget','خطوات الحجز':'Booking steps','أرسل طلب الحجز':'Send your booking request','ادفع العربون':'Pay the deposit','تظهر بيانات التواصل':'Contact details appear','أحدث المحترفين':'Latest professionals','محترفون مميزون':'Featured professionals',
 'اضغط لعرض المحترفين الذين اعتمدهم فريق CREVA':'Tap to see the professionals approved by the CREVA team',
 'أمثلة توضيحية للشكل النهائي للبطاقات':'Illustrative examples of how the cards will look',
 'سيظهر المحترفون المعتمدون هنا قريباً.':'Approved professionals will appear here soon.',
