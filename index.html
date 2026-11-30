@@ -445,6 +445,21 @@ footer{margin-top:clamp(80px,9vw,120px);border-top:1px solid var(--bd);backgroun
 html[dir=ltr] .jb{background:linear-gradient(to right,rgba(10,19,34,.97) 0%,rgba(10,19,34,.88) 46%,rgba(10,19,34,.4) 100%),url(img/gear-1600.webp) center/cover no-repeat}
 @media(max-width:1000px){.jb,html[dir=ltr] .jb{background:linear-gradient(180deg,rgba(10,19,34,.55),rgba(10,19,34,.95) 55%),url(img/gear-1600.webp) center top/auto 60% no-repeat,#0A1322}}
 @media(prefers-reduced-motion:reduce){.hph{animation:none}}
+/* hero photo v2: text on the empty sky side */
+.hph{filter:brightness(1.18) contrast(1.05) saturate(1.05)}
+html[dir=ltr] .hph{transform:scaleX(-1);animation:none}
+.arc,.dots{display:none}
+@media(min-width:1001px){
+.hv{padding:clamp(80px,8vw,120px) 0 clamp(130px,11vw,170px);text-align:start}
+.hvc{max-width:1280px;display:flex;flex-direction:column;align-items:flex-start}
+.ht{margin-inline:0;max-width:15ch;text-align:start;font-size:clamp(40px,4.6vw,66px)}
+.hs2{margin-inline:0;max-width:500px;margin-bottom:30px;text-align:start}
+.hbt{justify-content:flex-start;margin-top:0}
+.sx{order:5;align-self:stretch;max-width:none;width:100%;margin-top:clamp(56px,6vw,90px)}
+.hfade{background:linear-gradient(to left,rgba(8,17,31,.88) 0%,rgba(8,17,31,.62) 34%,rgba(8,17,31,.08) 62%,rgba(8,17,31,.15) 100%),linear-gradient(180deg,rgba(8,17,31,.45) 0%,rgba(8,17,31,0) 20%,rgba(8,17,31,0) 58%,#08111F 100%)}
+html[dir=ltr] .hfade{background:linear-gradient(to right,rgba(8,17,31,.88) 0%,rgba(8,17,31,.62) 34%,rgba(8,17,31,.08) 62%,rgba(8,17,31,.15) 100%),linear-gradient(180deg,rgba(8,17,31,.45) 0%,rgba(8,17,31,0) 20%,rgba(8,17,31,0) 58%,#08111F 100%)}
+}
+@media(max-width:1000px){.hph,html[dir=ltr] .hph{inset:0;animation:none;background-size:auto min(560px,62%);background-position:30% top;background-color:#08111F}html[dir=ltr] .hph{background-position:70% top}.hfade,html[dir=ltr] .hfade{background:linear-gradient(180deg,rgba(8,17,31,.3) 0%,rgba(8,17,31,.62) 32%,rgba(8,17,31,.92) 58%,#08111F 72%)}}
 </style>
 <link rel="preload" as="image" href="img/hero-1600.webp" media="(min-width:861px)">
 <link rel="preload" as="image" href="img/hero-960.webp" media="(max-width:860px)">
