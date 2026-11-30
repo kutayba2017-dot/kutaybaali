@@ -250,11 +250,6 @@ footer{padding:30px 0 40px;background:rgba(255,255,255,.015)}
 .fa{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#F2A93B,#F7C46A);color:#0B1524}.fa svg{width:22px;height:22px}
 .st5{color:var(--p);font-size:12px;letter-spacing:2px;margin-inline-start:6px}
 .fc2 i{width:30px;height:30px;border-radius:50%;background:rgba(46,212,122,.16);position:relative;flex:none}.fc2 i::after{content:"";position:absolute;left:10px;top:7px;width:7px;height:12px;border:solid #2ED47A;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-
-/* 3D hero title */
-.hx h1{display:inline-block;filter:drop-shadow(0 1.6px 0 #E3A04A) drop-shadow(0 1.6px 0 #D69238) drop-shadow(0 1.6px 0 #C7842D) drop-shadow(0 1.6px 0 #B47425) drop-shadow(0 1.6px 0 #9F641F) drop-shadow(0 1.6px 0 #8A5519) drop-shadow(0 1.6px 0 #744614) drop-shadow(0 1.6px 0 #5E3810) drop-shadow(0 22px 26px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(242,169,59,.18));transform:perspective(1100px) rotateX(var(--rx,8deg)) rotateY(var(--ry,-6deg));transform-origin:50% 60%;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform;padding-bottom:.18em;background:linear-gradient(180deg,#FFFFFF 0%,#FFF4DE 38%,#F7C46A 72%,#F2A93B 100%);-webkit-background-clip:text;background-clip:text}
-@media(max-width:600px){.hx h1{filter:drop-shadow(0 1px 0 #E3A04A) drop-shadow(0 1px 0 #D69238) drop-shadow(0 1px 0 #C7842D) drop-shadow(0 1px 0 #B47425) drop-shadow(0 1px 0 #9F641F) drop-shadow(0 1px 0 #8A5519) drop-shadow(0 1px 0 #744614) drop-shadow(0 1px 0 #5E3810) drop-shadow(0 22px 26px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(242,169,59,.18))}}
-@media(prefers-reduced-motion:no-preference){.hx h1{animation:h3f 7s ease-in-out infinite}@keyframes h3f{50%{translate:0 -6px}}}
 @keyframes flt{50%{transform:translateY(-8px)}}
 .srch{margin-top:clamp(40px,6vw,72px);text-align:center}
 .chl{font:700 12px Creva,sans-serif;letter-spacing:.08em;color:var(--mu);margin-bottom:12px}
@@ -379,7 +374,6 @@ how()+
 aud()+faq()+'<section class="cta rv"><h2>هل أنت مصور أو مونتير أو صاحب استوديو؟</h2><div>أنشئ ملف أعمالك على CREVA ودع العملاء يجدونك.</div><a class="btn" href="#/join">سجّل كمحترف</a></section>'}
 function how(){return '<section class="rv"><h2>'+T('how_title','كيف نعمل')+'</h2><p class="mu">'+T('how_sub','ثلاث خطوات من الطلب إلى الملفات النهائية.')+'</p><div class="film"><div class="hw">'+
 [['صف احتياجك','حدد نوع المشروع والمحافظة والتاريخ والميزانية.'],['قارن واختر','راجع أعمال المحترفين ثم احجز بعربون '+DEP+'% من الأجر.'],['استلم عملك','تابع المشروع واستلم الملفات وقيّم التجربة.']].map(function(x,i){return '<div class="hs"><div class="st">0'+(i+1)+'</div><h3>'+x[0]+'</h3><p class="mu">'+x[1]+'</p></div>'}).join('')+'</div></div></section>'}
-(function(){var raf=0,mq=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');document.addEventListener('pointermove',function(e){if(raf||(mq&&mq.matches)||e.pointerType!='mouse')return;raf=requestAnimationFrame(function(){raf=0;var h=document.querySelector('.hx h1');if(!h)return;var r=h.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;h.style.setProperty('--ry',(x*22).toFixed(2)+'deg');h.style.setProperty('--rx',(8-y*14).toFixed(2)+'deg')})},{passive:true})})();
 function rvInit(){var els=document.querySelectorAll('#app .rv');if(!('IntersectionObserver' in window)){for(var i=0;i<els.length;i++)els[i].classList.add('in');return}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -6% 0px'});for(var j=0;j<els.length;j++)io.observe(els[j])}
 function pros(){
 var l=L().filter(function(p){return (!S.f||p.c==S.f||(p.c.indexOf(S.f+' - ')==0))&&(!S.gov||p.g==S.gov)&&(!S.b||!p.p||p.p*1000<=S.b)});
