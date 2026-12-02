@@ -467,6 +467,12 @@ html[dir=ltr] .hfade{background:linear-gradient(to right,rgba(8,17,31,.88) 0%,rg
 .ctp b{text-shadow:0 2px 10px rgba(0,0,0,.7)}.ctp .ctd{color:#D3DAE5}
 .ctp{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s,background-size .6s}
 .sx .sxf input{width:100%;margin:0;padding:0;border:0;background:transparent;color:var(--tx);font:600 15px/1.6 Creva,sans-serif;box-shadow:none;outline:0;min-height:0}.sx .sxf input::placeholder{color:var(--tx);opacity:1}
+
+@media(min-width:1181px){.cg6>.ct:last-child:nth-child(6n+1){grid-column:1/-1}}
+@media(min-width:641px) and (max-width:1180px){.cg6>.ct:last-child:nth-child(4n+1){grid-column:1/-1}}
+@media(max-width:640px){.cg6>.ct:last-child:nth-child(2n+1){grid-column:1/-1}}
+.cg6>.ct:last-child:not(.ctp){min-height:0}
+@media(min-width:641px){.cg6>.ct:last-child:not(.ctp):is(:nth-child(6n+1),:nth-child(4n+1)){flex-direction:row;align-items:center;gap:20px;padding:22px 26px}.cg6>.ct:last-child:not(.ctp):is(:nth-child(6n+1),:nth-child(4n+1)) .cti{margin:0;flex:none}.cg6>.ct:last-child:not(.ctp):is(:nth-child(6n+1),:nth-child(4n+1)) .ctd{padding-inline-end:56px}.cg6>.ct:last-child:not(.ctp):is(:nth-child(6n+1),:nth-child(4n+1)) .cta2{inset-block-end:auto;top:calc(50% - 15px)}}
 </style>
 <link rel="preload" as="image" href="img/hero-1600.webp" media="(min-width:861px)">
 <link rel="preload" as="image" href="img/hero-960.webp" media="(max-width:860px)">
@@ -547,8 +553,9 @@ var CIS={
 'تأجير استوديوهات':'<path d="M3 20V8l9-4 9 4v12"/><path d="M7 20v-8h10v8"/><path d="M10 15l2.5 1.5L10 18z"/>',
 'تأجير معدات':'<rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M8.5 8V6a1.5 1.5 0 011.5-1.5h4A1.5 1.5 0 0115.5 6v2"/><circle cx="12" cy="14" r="3"/>',
 'موديل':'<circle cx="12" cy="5.5" r="2.5"/><path d="M12 8v6M8 21l4-7 4 7M8 11h8"/>',
-'عريف حفلات ومؤتمرات':'<path d="M9 3.5a3 3 0 114.2 4.2L11 10 8 7z"/><path d="M8 7l-5 9 2 2 9-5"/><path d="M4 21h9"/>'},
-CID={'تصوير':'تصوير فوتوغرافي وفيديو للمناسبات والمنتجات والإعلانات','مونتاج':'مونتاج فيديو وتلوين وإخراج نهائي','تصميم ديزاين':'تصميم إبداعي للمشاريع والعلامات التجارية','تصميم كرافيك':'شعارات وهويات بصرية ومنشورات','درون':'تصوير جوي احترافي بالطائرات المسيّرة','صوت':'تسجيل وهندسة صوت وتعليق صوتي','إنتاج فني':'إدارة إنتاج وتجهيز مواقع التصوير','إضاءة':'فنيو ومعدات إضاءة للتصوير والفعاليات','تأجير استوديوهات':'استوديوهات مجهزة للتصوير والتسجيل','تأجير معدات':'كاميرات وعدسات ومعدات للإيجار','موديل':'عارضون وعارضات للإعلانات والتصوير','عريف حفلات ومؤتمرات':'تقديم الحفلات والمؤتمرات والفعاليات'};
+'عريف حفلات ومؤتمرات':'<path d="M9 3.5a3 3 0 114.2 4.2L11 10 8 7z"/><path d="M8 7l-5 9 2 2 9-5"/><path d="M4 21h9"/>',
+'كاتب محتوى':'<path d="M14 3H6.5A1.5 1.5 0 005 4.5v15A1.5 1.5 0 006.5 21h11a1.5 1.5 0 001.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h7M8.5 16h4.5"/>'},
+CID={'تصوير':'تصوير فوتوغرافي وفيديو للمناسبات والمنتجات والإعلانات','مونتاج':'مونتاج فيديو وتلوين وإخراج نهائي','تصميم ديزاين':'تصميم إبداعي للمشاريع والعلامات التجارية','تصميم كرافيك':'شعارات وهويات بصرية ومنشورات','درون':'تصوير جوي احترافي بالطائرات المسيّرة','صوت':'تسجيل وهندسة صوت وتعليق صوتي','إنتاج فني':'إدارة إنتاج وتجهيز مواقع التصوير','إضاءة':'فنيو ومعدات إضاءة للتصوير والفعاليات','تأجير استوديوهات':'استوديوهات مجهزة للتصوير والتسجيل','تأجير معدات':'كاميرات وعدسات ومعدات للإيجار','موديل':'عارضون وعارضات للإعلانات والتصوير','عريف حفلات ومؤتمرات':'تقديم الحفلات والمؤتمرات والفعاليات','كاتب محتوى':'كتابة محتوى ونصوص إعلانية وسيناريوهات للسوشيال ميديا'};
 var CIMG={'تصوير':'img/cat-tasweer.webp','مونتاج':'img/cat-montage.webp','تصميم ديزاين':'img/cat-design.webp','تصميم كرافيك':'img/cat-graphic.webp','درون':'img/cat-drone.webp','صوت':'img/cat-sound.webp','إنتاج فني':'img/cat-production.webp','إضاءة':'img/cat-light.webp','تأجير استوديوهات':'img/cat-studio.webp','تأجير معدات':'img/cat-gear.webp','موديل':'img/cat-model.webp','عريف حفلات ومؤتمرات':'img/cat-mc.webp'};
 function ci(c){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(CIS[c]||'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>')+'</svg>'}
 function goCat(c){S.f=c;S.gov=S.gov||'';S.b=0;location.hash='#/pros'}
@@ -732,7 +739,7 @@ var o=document.getElementById('adl');if(o)o.remove();
 if(sb){sb.auth.getSession().then(function(r){sess(r.data.session)});sb.auth.onAuthStateChange(function(e,x){setTimeout(function(){sess(x);if(e=='PASSWORD_RECOVERY')location.hash='#/newpw'},0)})}
 else setTimeout(function(){toast('الموقع غير متصل بقاعدة البيانات: ضع رابط Supabase والمفتاح في أول كود الصفحة')},700);
 </script>
-<script src="lang-en.js?v=11"></script>
-<script src="lang.js?v=12"></script>
+<script src="lang-en.js?v=12"></script>
+<script src="lang.js?v=13"></script>
 </body>
 </html>
