@@ -481,6 +481,7 @@ html[dir=ltr] .cg6>.ctp:last-child:is(:nth-child(6n+1),:nth-child(4n+1)){backgro
 @media(min-width:1181px){.cg6>.ct:nth-child(6n+1):nth-last-child(2),.cg6>.ct:nth-child(6n+1):nth-last-child(2)+.ct{grid-column:span 3}}
 @media(min-width:641px) and (max-width:1180px){.cg6>.ct:nth-child(4n+1):nth-last-child(2),.cg6>.ct:nth-child(4n+1):nth-last-child(2)+.ct{grid-column:span 2}}
 @media(min-width:641px){.cg6>.ct:is(:nth-child(6n+1),:nth-child(4n+1)):nth-last-child(2),.cg6>.ct:is(:nth-child(6n+1),:nth-child(4n+1)):nth-last-child(2)+.ct{min-height:260px;justify-content:center}.cg6>.ctp:is(:nth-child(6n+1),:nth-child(4n+1)):nth-last-child(2),.cg6>.ct:is(:nth-child(6n+1),:nth-child(4n+1)):nth-last-child(2)+.ctp{background-position:0 0,center 60%}}
+.bnote{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;max-width:760px;margin:-2px auto 16px;color:var(--mu);font-size:14px}.bnote b{color:var(--p)}.bnote small{flex-basis:100%;font-size:12.5px}.bclr{margin-inline-start:6px;background:none;border:1px solid var(--bd);color:var(--tx);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}.bclr:hover{border-color:var(--p)}
 /* سعر البداية على بطاقة المحترف */
 .pkp{margin-top:12px;color:var(--p);font-weight:700;font-size:15px}.pkp.na{color:var(--mu);font-weight:600;font-size:13.5px}
 /* قائمة التنقل على الجوال: صف ثانٍ تحت الشعار */
@@ -600,9 +601,10 @@ function faq(){var Q=[['كيف يعمل العربون؟','عند الحجز ت�
 return '<section class="fq rv"><div class="fqh">'+eb('الأسئلة الشائعة')+'<h2>أسئلة شائعة</h2><p class="mu">لم تجد إجابتك؟ فريق الدعم جاهز لمساعدتك.</p><a class="btn o" href="#/support">تواصل مع الدعم</a></div><div class="fql">'+Q.map(function(q,i){return '<details class="card"'+(i?'':' open')+'><summary>'+q[0]+'</summary><p class="mu">'+q[1]+'</p></details>'}).join('')+'</div></section>'}
 function home(){return hero()+'<div class="hm">'+cats()+feat()+how()+clients()+joinb()+faq()+'</div>'}
 function rvInit(){var els=document.querySelectorAll('#app .rv');if(!('IntersectionObserver' in window)){for(var i=0;i<els.length;i++)els[i].classList.add('in');return}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');if(x.target.classList.contains('sc4'))cnt(x.target);io.unobserve(x.target)}})},{rootMargin:'0px 0px -6% 0px'});for(var j=0;j<els.length;j++)io.observe(els[j])}
+function nd(v){return +String(v||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[^0-9]/g,'')||0}
 function pros(){
 var l=L().filter(function(p){return (!S.f||p.c==S.f||(p.c.indexOf(S.f+' - ')==0))&&(!S.gov||p.g==S.gov)&&(!S.b||!p.p||p.p*1000<=S.b)});
-return '<section style="margin-top:36px"><h2>المحترفون</h2><div class="bar" style="margin:14px 0"><select id="fc" onchange="S.f=this.value;S.b=0;route()" aria-label="التخصص">'+opts(CATF,'كل التخصصات')+'</select><select id="fg" onchange="S.gov=this.value;route()" aria-label="المحافظة">'+opts(GOV,'كل المحافظات')+'</select></div><div class="grid">'+
+return '<section style="margin-top:36px"><h2>المحترفون</h2><div class="bar" style="margin:14px 0"><select id="fc" onchange="S.f=this.value;route()" aria-label="التخصص">'+opts(CATF,'كل التخصصات')+'</select><select id="fg" onchange="S.gov=this.value;route()" aria-label="المحافظة">'+opts(GOV,'كل المحافظات')+'</select><input id="fb" type="text" inputmode="numeric" autocomplete="off" placeholder="الميزانية (د.ع)" aria-label="الميزانية" value="'+(S.b||'')+'" oninput="this.value=this.value.replace(/[^0-9٠-٩]/g,\'\')" onchange="S.b=nd(this.value);route()"></div>'+(S.b?'<p class="bnote"><span>ضمن ميزانيتك</span> <b data-nt dir="ltr">'+S.b.toLocaleString('en-US')+'</b> <span>دينار</span><button type="button" class="bclr" onclick="S.b=0;route()">إلغاء الميزانية</button><small>تظهر أيضاً الملفات التي سعرها حسب الاتفاق.</small></p>':'')+'<div class="grid">'+
 (l.length?l.map(card).join(''):'<div class="card mu">لا يوجد محترفون بهذا الاختيار بعد. جرّب محافظة أو تخصصاً آخر.</div>')+'</div></section>'}
 function mp(x){var n=x.name||'';return{id:x.id,n:esc(n),i:esc(n.charAt(0)),c:esc(x.category),s:esc(x.spec||x.category),g:esc(x.gov),y:x.years||0,r:0,p:x.price?Math.round(x.price/100)/10:0,v:x.verified?1:0,ok:x.approved,u:x.user_id}}
 async function ld(){var a=await sb.from('pros').select('*').order('verified',{ascending:false}).order('created_at',{ascending:false});if(a.error)toast('تعذر الاتصال بقاعدة البيانات: '+a.error.message);ALLP=(a.data||[]).map(mp);REAL=ALLP.filter(function(p){return p.ok});
@@ -756,7 +758,7 @@ var o=document.getElementById('adl');if(o)o.remove();
 if(sb){sb.auth.getSession().then(function(r){sess(r.data.session)});sb.auth.onAuthStateChange(function(e,x){setTimeout(function(){sess(x);if(e=='PASSWORD_RECOVERY')location.hash='#/newpw'},0)})}
 else setTimeout(function(){toast('الموقع غير متصل بقاعدة البيانات: ضع رابط Supabase والمفتاح في أول كود الصفحة')},700);
 </script>
-<script src="lang-en.js?v=13"></script>
-<script src="lang.js?v=14"></script>
+<script src="lang-en.js?v=14"></script>
+<script src="lang.js?v=15"></script>
 </body>
 </html>
