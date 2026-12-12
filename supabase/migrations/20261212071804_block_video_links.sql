@@ -1,6 +1,5 @@
 -- CREVA: refuse new YouTube / Drive links (they expose the professional's channel
--- or account). APPLY ONLY WHEN THE PULL REQUEST IS MERGED: the old site still offers
--- the link field until then.
+-- or account). Applied together with the merge that removed the link field.
 
 create or replace function public.block_video_links()
 returns trigger language plpgsql set search_path to 'public' as $$
