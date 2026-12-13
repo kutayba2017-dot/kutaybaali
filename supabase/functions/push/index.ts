@@ -75,7 +75,7 @@ async function build(event: string, d: Record<string, string>): Promise<Msg[]> {
     if (!b) return [];
     const { data: p } = await sb.from("pros").select("user_id").eq("id", b.pro_id).maybeSingle();
     const out: Msg[] = [{ users: await adminIds(), title: "🔔 حجز جديد", body: `${b.project} — ${money(b.fee)} د.ع`, url: "/admin.html#bk", tag: "booking" }];
-    if (p?.user_id) out.push({ users: [p.user_id], title: "🔔 طلب حجز جديد", body: `لديك طلب جديد: ${b.project}${b.date ? " بتاريخ " + b.date : ""}`, url: "/#/bookings", tag: "booking" });
+    if (p?.user_id) out.push({ users: [p.user_id], title: "🔔 طلب حجز جديد", body: `${b.project}${b.date ? " بتاريخ " + b.date : ""}. افتح حجوزاتي للقبول أو الاعتذار`, url: "/#/bookings", tag: "booking" });
     return out;
   }
   if (event === "paid") {
@@ -85,6 +85,15 @@ async function build(event: string, d: Record<string, string>): Promise<Msg[]> {
     const out: Msg[] = [{ users: [b.client_id], title: "✅ تم تأكيد العربون", body: `حجزك (${b.project}) مؤكد. يمكنك الآن التواصل مع المشترك من صفحة حجوزاتي`, url: "/#/bookings", tag: "paid" }];
     if (p?.user_id) out.push({ users: [p.user_id], title: "✅ حجز مؤكد", body: `تم تأكيد العربون لحجز (${b.project}). تواصل مع الزبون من حجوزاتي`, url: "/#/bookings", tag: "paid" });
     return out;
+  }
+  if (event === "booking_accepted" || event === "booking_declined") {
+    const { data: b } = await sb.from("bookings").select("project,date,client_id").eq("id", d.booking_id).maybeSingle();
+    if (!b) return [];
+    const ok = event === "booking_accepted";
+    return [
+      { users: [b.client_id], title: ok ? "✅ وافق المحترف" : "❌ اعتذر المحترف", body: ok ? "ادفع العربون لتثبيت حجزك، التفاصيل في حجوزاتي" : "لم تدفع شيئاً. يمكنك اختيار محترف آخر", url: "/#/bookings", tag: "answer" },
+      { users: await adminIds(), title: ok ? "✅ المحترف وافق، انتظر العربون" : "❌ المحترف اعتذر عن حجز", body: `${b.project}${b.date ? " - " + b.date : ""}`, url: "/admin.html#bk", tag: "answer" },
+    ];
   }
   if (event === "new_quote" || event === "quoted") {
     const { data: q } = await sb.from("quotes").select("client_id,price,gov").eq("id", d.id).maybeSingle();
