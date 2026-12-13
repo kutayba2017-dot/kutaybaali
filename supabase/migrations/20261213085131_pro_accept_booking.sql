@@ -1,5 +1,5 @@
 -- CREVA: the professional accepts or declines a booking before the client pays the deposit.
--- APPLY WHEN THE PULL REQUEST IS MERGED.
+-- Applied together with the merge that added the accept / decline buttons.
 
 alter table public.bookings add column pro_response text not null default 'pending'
   check (pro_response in ('pending','accepted','declined'));
