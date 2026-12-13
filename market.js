@@ -59,7 +59,7 @@ if(f.i.value.trim()&&!ig(f.i.value)){toast('اسم مستخدم إنستغرام
 var o={pro_id:pid,gov:f.g.value,date:f.d.value,details:f.x.value.trim(),client_contact:latin(f.k.value.trim()),client_instagram:ig(f.i.value)||null};
 if(s){o.client_id=U.id;o.project=p.c;o.fee=s.price;o.package_id=s.id}
 busy(f,true);
-sb.from(s?'bookings':'quotes').insert(o).select('details').single().then(function(r){busy(f,false);if(r.error){toast(em(r,'تعذر الإرسال، راجع الحقول وحاول مرة أخرى'));return}MYB=null;location.hash='#/bookings';toast(hid(r.data.details)?HIDMSG:s?'وصل حجزك. ادفع العربون لتظهر بيانات التواصل.':'وصل طلبك. سيظهر السعر في صفحة حجوزاتي.')});return false}
+sb.from(s?'bookings':'quotes').insert(o).select('details').single().then(function(r){busy(f,false);if(r.error){toast(em(r,'تعذر الإرسال، راجع الحقول وحاول مرة أخرى'));return}MYB=null;location.hash='#/bookings';toast(hid(r.data.details)?HIDMSG:s?'وصل حجزك. ننتظر موافقة المحترف، ثم تدفع العربون.':'وصل طلبك. سيظهر السعر في صفحة حجوزاتي.')});return false}
 
 /* ---- price offers inside "my bookings" ---- */
 function quotesHtml(){var l=MYQ.filter(function(q){return q.status!='accepted'});if(!l.length)return '';
@@ -68,7 +68,7 @@ if(q.status=='quoted')x='<div class="ok">وصلك عرض السعر.</div><div><
 else x='<div class="mu">'+(q.status=='declined'?'تعذرت تلبية هذا الطلب.':'بانتظار تحديد السعر من فريق CREVA.')+'</div>'+(q.status=='declined'&&q.admin_note?'<p data-nt>'+esc(q.admin_note)+'</p>':'')+'<div class="tb"><button type="button" class="btn o" onclick="dropQ(\''+q.id+'\')">حذف الطلب</button></div>';
 return '<div class="card"><b data-nt>'+(p?p.n:'')+'</b><div class="mu"><span>'+esc(q.gov)+'</span> - <span data-nt>'+esc(q.date)+'</span></div><p data-nt>'+esc(q.details)+'</p>'+x+'</div>'}).join('')+'</div>'}
 function acceptQ(id,b){var q=MYQ.filter(function(x){return x.id==id})[0];if(!q)return;var p=proBy(q.pro_id);b.disabled=true;
-sb.from('bookings').insert({client_id:U.id,pro_id:q.pro_id,project:p?p.c:'طلب خاص',gov:q.gov,fee:q.price,client_contact:q.client_contact,quote_id:q.id}).then(function(r){if(r.error){b.disabled=false;toast(em(r,'تعذر إتمام الحجز'));return}MYB=null;route();toast('وصل حجزك. ادفع العربون لتظهر بيانات التواصل.')})}
+sb.from('bookings').insert({client_id:U.id,pro_id:q.pro_id,project:p?p.c:'طلب خاص',gov:q.gov,fee:q.price,client_contact:q.client_contact,quote_id:q.id}).then(function(r){if(r.error){b.disabled=false;toast(em(r,'تعذر إتمام الحجز'));return}MYB=null;route();toast('وصل حجزك. ننتظر موافقة المحترف، ثم تدفع العربون.')})}
 function dropQ(id){ask('حذف الطلب','هل أنت متأكد؟ لا يمكن التراجع.','نعم، احذف',function(){sb.from('quotes').delete().eq('id',id).then(function(r){MYB=null;r.error?toast('تعذر الحذف'):route()})})}
 
 /* ---- job opportunities and events ---- */

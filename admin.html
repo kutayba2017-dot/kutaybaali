@@ -135,7 +135,7 @@ LIST.dash=function(){
   kp('المستخدمون',num(D.users.length),'جدد هذا الأسبوع '+D.users.filter(u=>new Date(u.created_at)>week).length)+'</div>'+
   '<div class="cols">'+todo('محترفون بانتظار الموافقة',D.pros.filter(p=>!p.approved).slice(0,6).map(p=>'<div class="todo"><div><b>'+esc(p.name)+'</b><span class="mu">'+esc(p.category)+' - '+esc(p.gov)+'</span></div>'+bt('pa',p.id,'اعتماد','pr')+'</div>'))+
   todo('أعمال بانتظار المراجعة',D.works.filter(w=>!w.approved).slice(0,6).map(w=>'<div class="todo"><div><b>'+esc(w.title||'(بلا عنوان)')+'</b><span class="mu">'+esc(proName(w.pro_id))+'</span></div><div class="ac">'+bt('wp',w.id,'معاينة')+bt('wa',w.id,'اعتماد','pr')+'</div></div>'))+
-  todo('حجوزات بانتظار العربون',pend.slice(0,6).map(b=>'<div class="todo"><div><b>'+ref(b.id)+' - '+esc(proName(b.pro_id))+'</b><span class="mu">عربون '+num(b.deposit)+' د.ع</span></div>'+bt('bs',b.id,'تأكيد العربون','pr',' data-s="paid"')+'</div>'))+
+  todo('حجوزات بانتظار العربون',pend.slice(0,6).map(b=>'<div class="todo"><div><b>'+ref(b.id)+' - '+esc(proName(b.pro_id))+'</b><span class="mu">عربون '+num(b.deposit)+' د.ع</span></div>'+(b.pro_response=='pending'?bt('ba',b.id,'قبول عن المحترف','pr'):bt('bs',b.id,'تأكيد العربون','pr',' data-s="paid"'))+'</div>'))+
   todo('طلبات غير معالجة',D.req.filter(r=>!r.handled).slice(0,6).map(r=>'<div class="todo"><div><b>'+esc(r.type)+' - '+esc(r.gov)+'</b><span class="mu" dir="ltr">'+esc(r.contact)+'</span></div>'+bt('rh',r.id,'تمت المعالجة','pr')+'</div>'))+'</div>'+
   '<div class="panel"><h3>الحجوزات خلال آخر 14 يوماً</h3>'+chart14()+'</div>';
 };
@@ -186,7 +186,7 @@ LIST.bk=function(){
   esc(userMail(b.client_id))+'<span class="mu">'+wal(b.client_contact)+'</span><span class="mu">'+(igl(b.client_instagram)||'')+'</span>',
   esc(b.project)+' - '+esc(b.gov)+'<span class="mu">'+esc(b.date||'')+'</span>'+(b.details?'<span class="mu" title="'+esc(b.details)+'">'+esc(String(b.details).slice(0,50))+'</span>':''),
   num(b.fee)+' د.ع<span class="mu">عربون '+num(b.deposit)+'</span>','<span class="b '+st[1]+'">'+st[0]+'</span>','أُنشئ: '+fmt(b.created_at)+(b.paid_at?'<span class="mu">دُفع: '+fmt(b.paid_at)+'</span>':''),
-  '<div class="ac">'+(b.status=='pending'?bt('bs',b.id,'تأكيد العربون','pr',' data-s="paid"'):'')+(b.status=='paid'?bt('bs',b.id,'اكتمل الحجز','pr',' data-s="completed"')+bt('bs',b.id,'أرجعت العربون (ضمان)','dg',' data-s="refunded"'):'')+(b.status=='pending'||b.status=='paid'?bt('bs',b.id,'إلغاء','',' data-s="cancelled"'):'')+(b.status=='completed'||b.status=='refunded'?bt('bs',b.id,'تراجع إلى «مؤكد»','',' data-s="paid"'):'')+(b.status=='paid'||b.status=='cancelled'?bt('bs',b.id,'إعادة لحالة الانتظار','',' data-s="pending"'):'')+bt('bd',b.id,'حذف','dg')+'</div>']}))+pg.pager;
+  '<div class="ac">'+(b.status=='pending'?(b.pro_response=='pending'?'<span class="b wr">بانتظار المحترف</span>'+bt('ba',b.id,'قبول عن المحترف','pr'):bt('bs',b.id,'تأكيد العربون','pr',' data-s="paid"')):'')+(b.pro_response=='declined'?'<span class="b">اعتذر المحترف</span>':'')+(b.status=='paid'?bt('bs',b.id,'اكتمل الحجز','pr',' data-s="completed"')+bt('bs',b.id,'أرجعت العربون (ضمان)','dg',' data-s="refunded"'):'')+(b.status=='pending'||b.status=='paid'?bt('bs',b.id,'إلغاء','',' data-s="cancelled"'):'')+(b.status=='completed'||b.status=='refunded'?bt('bs',b.id,'تراجع إلى «مؤكد»','',' data-s="paid"'):'')+(b.status=='paid'||b.status=='cancelled'?bt('bs',b.id,'إعادة لحالة الانتظار','',' data-s="pending"'):'')+bt('bd',b.id,'حذف','dg')+'</div>']}))+pg.pager;
 };
 function bkShell(){shell('الحجوزات','<button class="btn" data-a="bcsv">تصدير CSV</button>','<input data-f="q" placeholder="رقم الحجز أو المحترف أو الزبون" value="'+esc(S.bk.q)+'">'+fsel('bk','st','<option value="">كل الحالات</option><option value="pending">بانتظار العربون</option><option value="paid">العربون مؤكد</option><option value="cancelled">ملغى</option><option value="completed">مكتمل</option><option value="refunded">أُرجع العربون</option>')+'<input data-f="from" type="date" title="من" value="'+esc(S.bk.from)+'"><input data-f="to" type="date" title="إلى" value="'+esc(S.bk.to)+'">');$('[data-f=st]').value=S.bk.st}
 // ---------------- requests ----------------
@@ -221,7 +221,7 @@ LIST.cfg=function(){
 function tlabel(a,id,b){try{
  if(['pa','pv','pe','pd'].includes(a))return proName(id);
  if(['wa','wd','wp'].includes(a)){const w=D.works.find(x=>x.id==id);return w?(w.title||'(بلا عنوان)')+' - '+proName(w.pro_id):''}
- if(['bs','bd'].includes(a)){const k=D.bk.find(x=>x.id==id);return k?ref(k.id)+' - '+proName(k.pro_id):''}
+ if(['bs','bd','ba'].includes(a)){const k=D.bk.find(x=>x.id==id);return k?ref(k.id)+' - '+proName(k.pro_id):''}
  if(['rh','rn','rd'].includes(a)){const r=D.req.find(x=>x.id==id);return r?r.type+' - '+r.gov:''}
  if(['ua','ud'].includes(a))return userMail(id);
  if(a=='bulk')return b.dataset.t+': '+S[b.dataset.t].sel.size+' عنصر';
@@ -345,6 +345,7 @@ async function videoSrc(w){if(w.video_live)return sb.storage.from('videos').getP
 // first approval moves the file to the public bucket
 async function publishVideo(w){if(!w.video_live){const m=await sb.storage.from('videos-pending').move(w.video_path,w.video_path,{destinationBucket:'videos'});if(m.error){toast('تعذر نشر الفيديو: '+m.error.message,1);return false}const r=await sb.from('works').update({video_live:true}).eq('id',w.id);if(r.error){toast(r.error.message,1);return false}w.video_live=true}return true}
 async function dropVideos(list){for(const w of list)if(w.video_path)await sb.storage.from(w.video_live?'videos':'videos-pending').remove([w.video_path])}
+ACT.ba=id=>{if(confirm('هل سألت المحترف وأكد أنه متفرغ لهذا الموعد؟'))return run(sb.rpc('respond_booking',{p_booking:id,p_accept:true}),'تم القبول عن المحترف')};
 ACT.bs=(id,b)=>{const st=b.dataset.s,msg={paid:'تم تأكيد العربون',cancelled:'أُلغي الحجز',pending:'أُعيد الحجز لحالة الانتظار',completed:'تم تعليم الحجز مكتملاً',refunded:'سُجّل إرجاع العربون'}[st];const ask=st=='refunded'?'هل حوّلت العربون فعلاً إلى الزبون؟ اللوحة تسجّل الإرجاع فقط ولا تحوّل المال.':'تأكيد الإجراء؟';if(st!='paid'&&!confirm(ask))return;return run(sb.from('bookings').update({status:st}).eq('id',id),msg)};
 ACT.bd=id=>{if(confirm('حذف الحجز نهائياً؟'))return run(sb.from('bookings').delete().eq('id',id),'تم حذف الحجز')};
 ACT.bcsv=()=>csv('creva-bookings.csv',['رقم الحجز','المحترف','بريد الزبون','واتساب الزبون','إنستغرام الزبون','المشروع','المحافظة','التاريخ','الأجر','العربون','الحالة','أُنشئ','دُفع'],D.bk.map(b=>[ref(b.id),proName(b.pro_id),userMail(b.client_id),b.client_contact,b.client_instagram,b.project,b.gov,b.date,b.fee,b.deposit,(BST[b.status]||[b.status])[0],b.created_at,b.paid_at]));
