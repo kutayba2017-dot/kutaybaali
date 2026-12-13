@@ -1,6 +1,6 @@
 -- CREVA: ready-made packages, admin-priced custom requests, job board and events.
 -- A client can no longer type their own fee: a booking comes from a package or a quote.
--- APPLY WHEN THE PULL REQUEST IS MERGED (the old site's booking form stops working then).
+-- Applied together with the merge that replaced the old booking form.
 
 create or replace function public.valid_iq_phone(t text)
 returns boolean language sql immutable set search_path to 'public' as $$
@@ -301,8 +301,9 @@ declare ev text; sec text;
 begin
   begin
     if tg_table_name = 'quotes' then
-      ev := case when tg_op = 'INSERT' then 'new_quote'
-                 when new.status = 'quoted' and old.status is distinct from 'quoted' then 'quoted' end;
+      if tg_op = 'INSERT' then ev := 'new_quote';
+      elsif new.status = 'quoted' and old.status is distinct from 'quoted' then ev := 'quoted';
+      end if;
     elsif tg_table_name = 'jobs' then ev := 'new_job';
     elsif tg_table_name = 'applications' then ev := 'new_application';
     end if;
