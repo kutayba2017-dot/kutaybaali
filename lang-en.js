@@ -204,6 +204,7 @@ var D={
 'أنشئ ملف أعمالك على CREVA ودع العملاء يجدونك.':'Create your portfolio on CREVA and let clients find you.',
 'سجّل كمحترف':'Register as a professional',
 'موثق':'Verified','جديد':'New','السعر حسب الاتفاق':'Price by agreement','السعر حسب الاتفاق.':'Price by agreement.',
+'ضع الصورة هنا':'Drop the photo here','ضع صورة الغلاف هنا':'Drop the cover photo here','ضع الفيديو هنا':'Drop the video here','أو اضغط للاختيار من جهازك':'or tap to choose from your device','اضغط لتغيير الصورة':'Tap to change the photo',
 'التخصص':'Specialty','اختر تخصصاً واحداً أو أكثر':'Choose one or more specialties','اختر تخصصاً واحداً على الأقل':'Choose at least one specialty','كل التخصصات':'All specialties',
 'لا يوجد محترفون بهذا الاختيار بعد. جرّب محافظة أو تخصصاً آخر.':'No professionals match this choice yet. Try another governorate or specialty.',
 'احجز هذا المحترف':'Book this professional','معرض الأعمال':'Portfolio',
