@@ -111,11 +111,23 @@ async function logA(a,t){try{await sb.from('admin_log').insert({admin_email:ME.e
 async function refresh(msg){if(msg&&msg!=='تم التحديث')await logA(msg,LT);await loadAll();nav();(LIST[V]||(()=>{}))();if(msg)toast(msg)}
 async function run(p,msg){const r=await p;if(r.error){toast(r.error.message,1);return false}await refresh(msg);return true}
 // ---------------- nav ----------------
-const VIEWS=[['dash','نظرة عامة'],['stats','إحصاءات'],['pros','المحترفون'],['works','الأعمال'],['bk','الحجوزات'],['req','الطلبات'],['quo','طلبات الأسعار'],['pk','الباقات'],['jobs','فرص العمل'],['apps','المتقدمون'],['ev','الفعاليات'],['rep','البلاغات'],['att','محاولات التواصل'],['rev','التقييمات'],['users','المستخدمون'],['cats','الأقسام'],['content','محتوى الموقع'],['cfg','الإعدادات'],['log','سجل النشاط']];
-const cnt={pros:()=>D.pros.filter(p=>!p.approved).length,works:()=>D.works.filter(w=>!w.approved).length,bk:()=>D.bk.filter(b=>b.status=='pending').length,req:()=>D.req.filter(r=>!r.handled).length,rep:()=>D.rep.filter(r=>r.status=='open').length,quo:()=>D.quo.filter(x=>x.status=='requested').length,jobs:()=>D.jobs.filter(j=>j.status=='pending').length,apps:()=>D.apps.filter(a=>a.status=='new').length};
+const VIEWS=[['dash','نظرة عامة'],['stats','إحصاءات'],['pros','المحترفون'],['media','صور البروفايل'],['works','الأعمال'],['bk','الحجوزات'],['req','الطلبات'],['quo','طلبات الأسعار'],['pk','الباقات'],['jobs','فرص العمل'],['apps','المتقدمون'],['ev','الفعاليات'],['rep','البلاغات'],['att','محاولات التواصل'],['rev','التقييمات'],['users','المستخدمون'],['cats','الأقسام'],['content','محتوى الموقع'],['cfg','الإعدادات'],['log','سجل النشاط']];
+const cnt={media:()=>D.pros.filter(p=>p.avatar_pending||p.cover_pending).length,pros:()=>D.pros.filter(p=>!p.approved).length,works:()=>D.works.filter(w=>!w.approved).length,bk:()=>D.bk.filter(b=>b.status=='pending').length,req:()=>D.req.filter(r=>!r.handled).length,rep:()=>D.rep.filter(r=>r.status=='open').length,quo:()=>D.quo.filter(x=>x.status=='requested').length,jobs:()=>D.jobs.filter(j=>j.status=='pending').length,apps:()=>D.apps.filter(a=>a.status=='new').length};
 function nav(){$('#nav').innerHTML=VIEWS.map(v=>'<button class="nv'+(V==v[0]?' on':'')+'" data-a="go" data-id="'+v[0]+'"><span>'+v[1]+'</span>'+(cnt[v[0]]&&cnt[v[0]]()?'<span class="n">'+cnt[v[0]]()+'</span>':'')+'</button>').join('')}
 function go(v){V=VIEWS.some(x=>x[0]==v)?v:'dash';history.replaceState(null,'','#'+V);nav();LIST[V]()}
 // ---------------- dashboard ----------------
+LIST.media=function(){shell('صور البروفايل','<button class="btn" data-a="reload">تحديث</button>','');
+ const rows=[];D.pros.forEach(p=>{[['avatar','الصورة الشخصية'],['cover','الغلاف']].forEach(([k,t])=>{if(p[k+'_pending'])rows.push([esc(p.name),t,'<img data-sp="'+esc(p[k+'_pending'])+'" alt="" style="max-width:'+(k=='cover'?'320':'110')+'px;border-radius:10px;background:#17263D;min-height:60px">',bt('mok',p.id+'|'+k,'اعتماد','pr')+' '+bt('mno',p.id+'|'+k,'رفض','dg')])})});
+ $('#list').innerHTML=tbl(['المحترف','النوع','المعاينة','إجراءات'],rows);
+ document.querySelectorAll('#list img[data-sp]').forEach(async im=>{const r=await sb.storage.from('pro-media-pending').createSignedUrl(im.dataset.sp,3600);if(r.data)im.src=r.data.signedUrl})};
+ACT.mok=async id=>{const [pid,k]=id.split('|'),p=D.pros.find(x=>x.id==pid),path=p[k+'_pending'];if(!path)return;
+ const m=await sb.storage.from('pro-media-pending').move(path,path,{destinationBucket:'pro-media'});if(m.error){toast('تعذر النشر: '+m.error.message,1);return}
+ const old=p[k+'_path'];const row={};row[k+'_path']=path;row[k+'_pending']=null;
+ const r=await sb.from('pros').update(row).eq('id',pid);if(r.error){toast(r.error.message,1);return}
+ if(old&&old!=path)sb.storage.from('pro-media').remove([old]);await refresh('اعتماد صورة البروفايل: '+p.name)};
+ACT.mno=async id=>{const [pid,k]=id.split('|'),p=D.pros.find(x=>x.id==pid),path=p[k+'_pending'];if(!path||!confirm('رفض هذه الصورة وحذفها؟'))return;
+ await sb.storage.from('pro-media-pending').remove([path]);const row={};row[k+'_pending']=null;
+ const r=await sb.from('pros').update(row).eq('id',pid);if(r.error){toast(r.error.message,1);return}await refresh('رفض صورة البروفايل: '+p.name)};
 function chart14(){const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);days.push(d)}
  const c=days.map(d=>D.bk.filter(b=>{const x=new Date(b.created_at);x.setHours(0,0,0,0);return +x==+d}).length),mx=Math.max(1,...c);
  return'<svg viewBox="0 0 560 140" class="chart" role="img" aria-label="الحجوزات خلال 14 يوماً"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A93B"/><stop offset="1" stop-color="#F2A93B"/></linearGradient></defs>'+c.map((n,i)=>{const h=Math.round(n/mx*86);return'<rect x="'+(i*40+8)+'" y="'+(112-h)+'" width="24" height="'+Math.max(h,2)+'" rx="5" fill="url(#cg)" opacity="'+(n?1:.25)+'"/><text x="'+(i*40+20)+'" y="'+(106-h)+'" text-anchor="middle" font-size="11" fill="currentColor">'+(n||'')+'</text><text x="'+(i*40+20)+'" y="130" text-anchor="middle" font-size="10" fill="#B0B7C3">'+days[i].getDate()+'</text>'}).join('')+'</svg>'}
