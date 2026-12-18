@@ -276,7 +276,7 @@ var D={
 'جاري التحميل...':'Loading...','لا توجد حجوزات بعد.':'No bookings yet.','حجز جديد':'New booking','ملغى':'Cancelled',
 'تم تأكيد العربون. تواصل الآن للاتفاق على التفاصيل:':'The deposit is confirmed. Get in touch now to agree on the details:',
 'تواصل عبر واتساب':'Contact on WhatsApp','ادفع العربون':'Pay the deposit',
-'ادفع العربون بالتحويل إلى بطاقة ماستر كارد الخاصة بـ CREVA: راسل فريق الدعم على واتساب 07716235811 ليرسل لك رقم البطاقة، ثم أرسل صورة الإيصال على الرقم نفسه.':'Pay the deposit by transfer to CREVA’s Mastercard: message the support team on WhatsApp at 07716235811 to receive the card number, then send a photo of the receipt to the same number.',
+'ادفع العربون بالتحويل إلى بطاقة ماستر كارد الخاصة بـ CREVA: راسل فريق الدعم على واتساب 07762572019 ليرسل لك رقم البطاقة، ثم أرسل صورة الإيصال على الرقم نفسه.':'Pay the deposit by transfer to CREVA’s Mastercard: message the support team on WhatsApp at 07762572019 to receive the card number, then send a photo of the receipt to the same number.',
 'إلغاء الحجز':'Cancel booking','تأكيد الإلغاء':'Confirm cancel',
 'بانتظار دفع الزبون للعربون. تظهر بيانات الزبون بعد تأكيده.':'Waiting for the client to pay the deposit. The client’s details appear once it is confirmed.',
 'تعذر الإلغاء':'Could not cancel',
