@@ -1,6 +1,12 @@
 /* English texts for lang.js. Keys are the Arabic texts used in the page. */
 window.CREVA_LANG_EN=function(tr1){
 var D={
+'ادفع العربون إلكترونياً':'Pay the deposit online',
+'وضع تجريبي: لا يُسحب مال حقيقي.':'Test mode: no real money is charged.',
+'الدفع عبر بوابة Wayl الآمنة، ويتأكد الحجز تلقائياً.':'Secure payment through Wayl. Your booking is confirmed automatically.',
+'وصل العربون وتأكد الحجز.':'Deposit received, your booking is confirmed.',
+'تعذر فتح صفحة الدفع، حاول مرة ثانية أو راسل الدعم.':'Could not open the payment page. Try again or contact support.',
+'وصل دفع العربون لهذا الحجز، راسل الدعم لإلغائه.':'The deposit for this booking was already paid. Contact support to cancel it.',
 'الأقسام':'Categories','كيف نعمل':'How it works','المحترفون':'Professionals','انضم كمحترف':'Join as a professional',
 'دخول':'Sign in','حسابي':'My account','الإدارة':'Admin',
 'CREVA | حيث تلتقي الموهبة بالفرصة':'CREVA | Where talent meets opportunity',
