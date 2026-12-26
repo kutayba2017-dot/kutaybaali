@@ -4,12 +4,13 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 // CREVA deposit payments through Wayl.
 // - POST Bearer <user JWT>, {action:"pay"|"check"|"cancel", booking_id}
 // - POST with x-wayl-signature-256 -> webhook from Wayl
-// Secrets: WAYL_TOKEN (merchant token, set in the Supabase dashboard, never in the site).
+// Secrets: WAYL_TOKEN or WAYL_API_KEY (merchant token, set in the Supabase dashboard, never in the site).
 // Mode: settings.wayl_mode = off | test (admins only) | live.
 // Deploy with JWT verification off: Wayl's webhook carries no JWT; users are checked here.
 
 const env = (k: string) => Deno.env.get(k) || "";
 const sb = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
+const TOKEN = env("WAYL_TOKEN") || env("WAYL_API_KEY");
 const API = env("WAYL_API") || "https://api.thewayl.com";
 const HOOK = env("SUPABASE_URL") + "/functions/v1/wayl";
 const BACK = "https://crevaiq.com/#/bookings";
@@ -49,7 +50,7 @@ async function signed(body: Uint8Array, signature: string, secret: string) {
 async function wayl(path: string, body?: unknown) {
   const r = await fetch(API + path, {
     method: body === undefined ? "GET" : "POST",
-    headers: { "X-WAYL-AUTHENTICATION": env("WAYL_TOKEN"), "Content-Type": "application/json" },
+    headers: { "X-WAYL-AUTHENTICATION": TOKEN, "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
     signal: AbortSignal.timeout(15000),
   });
@@ -142,7 +143,7 @@ async function handle(req: Request) {
 
   const s = await sb.from("settings").select("value").eq("key", "wayl_mode").maybeSingle();
   const mode = s.data?.value;
-  if (!env("WAYL_TOKEN") || !(mode === "live" || (mode === "test" && u.admin))) {
+  if (!TOKEN || !(mode === "live" || (mode === "test" && u.admin))) {
     return json(req, { error: "off" }, 403);
   }
   if (b.client_id !== u.id) return json(req, { error: "not allowed" }, 403);
