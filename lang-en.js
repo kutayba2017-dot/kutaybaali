@@ -1,6 +1,17 @@
 /* English texts for lang.js. Keys are the Arabic texts used in the page. */
 window.CREVA_LANG_EN=function(tr1){
 var D={
+'تعديل الطلب':'Edit request',
+'غيّر ما تحتاجه قبل أن يُحدَّد السعر.':'Change what you need before the price is set.',
+'غيّر ما تحتاجه قبل دفع العربون. السعر والمحترف لا يتغيران.':'Change what you need before paying the deposit. The price and the professional do not change.',
+'وافق المحترف على موعدك. إذا غيّرت التاريخ أو المحافظة يحتاج أن يوافق من جديد، وبقية التعديلات لا تؤثر على موافقته.':'The professional agreed to your date. If you change the date or the governorate they need to agree again; other changes do not affect their agreement.',
+'احفظ التعديل':'Save changes',
+'لا يمكن تعديل هذا الطلب الآن.':'This request cannot be edited now.',
+'وصل دفع العربون لهذا الحجز، راسل الدعم.':'The deposit for this booking was already paid. Contact support.',
+'تعذر إلغاء رابط الدفع القديم، حاول مرة أخرى.':'Could not cancel the old payment link. Try again.',
+'تعذر حفظ التعديل، حاول مرة أخرى':'Could not save the changes. Try again.',
+'تم حفظ التعديل. سنسأل المحترف عن الموعد الجديد.':'Changes saved. We will ask the professional about the new date.',
+'تم حفظ التعديل.':'Changes saved.',
 'ادفع العربون إلكترونياً':'Pay the deposit online',
 'وضع تجريبي: لا يُسحب مال حقيقي.':'Test mode: no real money is charged.',
 'الدفع عبر بوابة Wayl الآمنة، ويتأكد الحجز تلقائياً.':'Secure payment through Wayl. Your booking is confirmed automatically.',

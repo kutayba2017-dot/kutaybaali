@@ -61,11 +61,42 @@ if(s){o.client_id=U.id;o.project=p.c;o.fee=s.price;o.package_id=s.id}
 busy(f,true);
 sb.from(s?'bookings':'quotes').insert(o).select('details').single().then(function(r){busy(f,false);if(r.error){toast(em(r,'تعذر الإرسال، راجع الحقول وحاول مرة أخرى'));return}MYB=null;location.hash='#/bookings';toast(hid(r.data.details)?HIDMSG:s?'وصل حجزك. ننتظر موافقة المحترف، ثم تدفع العربون.':'وصل طلبك. سيظهر السعر في صفحة حجوزاتي.')});return false}
 
+/* ---- edit a booking or a price request before the deposit is paid ---- */
+var EDB=null;
+function editB(id,kind){
+if(!U)return '<div class="fm card"><h2>تعديل الطلب</h2><p class="mu">سجّل الدخول أولاً.</p><a class="btn" href="#/login">دخول</a></div>';
+if(!EDB||EDB.id!=id){EDB={id:id,kind:kind,row:null};
+sb.from(kind=='q'?'quotes':'bookings').select('gov,date,details,client_contact,client_instagram,status,pro_response,pro_id').eq('id',id).maybeSingle().then(function(r){EDB.row=r.data||false;if(/^#\/editbook/.test(location.hash))route()})}
+if(EDB.row===null)return '<div class="fm card"><p class="mu">جاري التحميل...</p></div>';
+var x=EDB.row,ok=x&&(kind=='q'?x.status=='requested':x.status=='pending'&&x.pro_response!='declined');
+if(!ok)return '<div class="fm card"><h2>تعديل الطلب</h2><p class="mu">لا يمكن تعديل هذا الطلب الآن.</p><div class="tb"><a class="btn" href="#/bookings">حجوزاتي</a></div></div>';
+var p=proBy(x.pro_id);setTimeout(fillEB,0);
+return '<div class="fm card"><h2>تعديل الطلب</h2><p class="mu"><b data-nt>'+(p?esc(p.n):'')+'</b></p><p class="mu">'+(kind=='q'?'غيّر ما تحتاجه قبل أن يُحدَّد السعر.':'غيّر ما تحتاجه قبل دفع العربون. السعر والمحترف لا يتغيران.')+'</p>'
++(kind=='b'&&x.pro_response=='accepted'?'<p class="mu">وافق المحترف على موعدك. إذا غيّرت التاريخ أو المحافظة يحتاج أن يوافق من جديد، وبقية التعديلات لا تؤثر على موافقته.</p>':'')
++'<form id="ebf" onsubmit="return saveEdit(this,\''+id+'\',\''+kind+'\')"><label>المحافظة</label><select name="g" required>'+opts(GOV)+'</select><label>تاريخ المشروع</label><input name="d" type="date" min="'+today()+'" required><label>رقم الواتساب</label><input name="k" maxlength="30" inputmode="tel" dir="ltr" placeholder="07XXXXXXXXX" required><label>اسم المستخدم في إنستغرام (اختياري، يظهر للمحترف بعد دفع العربون)</label><input name="i" maxlength="60" dir="ltr" placeholder="username"><label>تفاصيل المشروع</label><textarea name="x" minlength="10" maxlength="1500" required></textarea><p class="mu" style="font-size:12px">لا تكتب أرقاماً أو حسابات تواصل هنا، تُخفى تلقائياً.</p><div class="tb"><button class="btn">احفظ التعديل</button><a class="btn o" href="#/bookings">رجوع</a></div></form></div>'}
+function fillEB(){var f=document.getElementById('ebf');if(!f||!EDB||!EDB.row)return;var x=EDB.row;f.g.value=x.gov||'';f.d.value=x.date||'';f.k.value=x.client_contact||'';f.i.value=x.client_instagram||'';f.x.value=x.details||''}
+function saveEdit(f,id,kind){var x=EDB&&EDB.row;if(!x)return false;
+if(!f.d.value||f.d.value<today()){toast('اختر تاريخاً صحيحاً');return false}
+if(!okPhone(f.k.value)){toast('رقم الهاتف غير صحيح');return false}
+if(f.x.value.trim().length<10){toast('اكتب تفاصيل المشروع');return false}
+if(f.i.value.trim()&&!ig(f.i.value)){toast('اسم مستخدم إنستغرام غير صالح');return false}
+var moved=f.g.value!=x.gov||f.d.value!=x.date,q=kind=='q',a={p_gov:f.g.value,p_date:f.d.value,p_details:f.x.value.trim(),p_contact:latin(f.k.value.trim()),p_ig:ig(f.i.value)||''};
+a[q?'p_quote':'p_booking']=id;
+busy(f,true);
+/* a payment link opened for the old date must be cancelled first */
+(!q&&moved&&wOn()?wCall('cancel',id):Promise.resolve({})).then(function(d){
+if(d.paid){busy(f,false);toast('وصل دفع العربون لهذا الحجز، راسل الدعم.');return}
+if(d.error){busy(f,false);toast('تعذر إلغاء رابط الدفع القديم، حاول مرة أخرى.');return}
+return sb.rpc(q?'edit_my_quote':'edit_my_booking',a).then(function(r){busy(f,false);
+if(r.error){toast(em(r,'تعذر حفظ التعديل، حاول مرة أخرى'));return}
+var again=!q&&moved&&x.pro_response=='accepted';EDB=null;MYB=null;location.hash='#/bookings';
+toast(again?'تم حفظ التعديل. سنسأل المحترف عن الموعد الجديد.':'تم حفظ التعديل.')})});return false}
+
 /* ---- price offers inside "my bookings" ---- */
 function quotesHtml(){var l=MYQ.filter(function(q){return q.status!='accepted'});if(!l.length)return '';
 return '<h2 style="margin-top:36px">طلبات عروض الأسعار</h2><div class="grid">'+l.map(function(q){var p=proBy(q.pro_id),x;
 if(q.status=='quoted')x='<div class="ok">وصلك عرض السعر.</div><div><span>السعر:</span> <b data-nt dir="ltr">'+num(q.price)+'</b> <span>دينار</span></div><div><span>العربون:</span> <b data-nt dir="ltr">'+num(Math.round(q.price*DEP/100))+'</b> <span>دينار</span></div>'+(q.admin_note?'<p data-nt>'+esc(q.admin_note)+'</p>':'')+'<div class="tb"><button type="button" class="btn" onclick="acceptQ(\''+q.id+'\',this)">أوافق وأحجز</button><button type="button" class="btn o" onclick="dropQ(\''+q.id+'\')">أرفض العرض</button></div>';
-else x='<div class="mu">'+(q.status=='declined'?'تعذرت تلبية هذا الطلب.':'بانتظار تحديد السعر من فريق CREVA.')+'</div>'+(q.status=='declined'&&q.admin_note?'<p data-nt>'+esc(q.admin_note)+'</p>':'')+'<div class="tb"><button type="button" class="btn o" onclick="dropQ(\''+q.id+'\')">حذف الطلب</button></div>';
+else x='<div class="mu">'+(q.status=='declined'?'تعذرت تلبية هذا الطلب.':'بانتظار تحديد السعر من فريق CREVA.')+'</div>'+(q.status=='declined'&&q.admin_note?'<p data-nt>'+esc(q.admin_note)+'</p>':'')+'<div class="tb">'+(q.status=='requested'?'<a class="btn o" href="#/editbook/'+q.id+'/q" onclick="EDB=null">تعديل الطلب</a>':'')+'<button type="button" class="btn o" onclick="dropQ(\''+q.id+'\')">حذف الطلب</button></div>';
 return '<div class="card"><b data-nt>'+(p?p.n:'')+'</b><div class="mu"><span>'+esc(q.gov)+'</span> - <span data-nt>'+esc(q.date)+'</span></div><p data-nt>'+esc(q.details)+'</p>'+x+'</div>'}).join('')+'</div>'}
 function acceptQ(id,b){var q=MYQ.filter(function(x){return x.id==id})[0];if(!q)return;var p=proBy(q.pro_id);b.disabled=true;
 sb.from('bookings').insert({client_id:U.id,pro_id:q.pro_id,project:p?p.c:'طلب خاص',gov:q.gov,fee:q.price,client_contact:q.client_contact,quote_id:q.id}).then(function(r){if(r.error){b.disabled=false;toast(em(r,'تعذر إتمام الحجز'));return}MYB=null;route();toast('وصل حجزك. ننتظر موافقة المحترف، ثم تدفع العربون.')})}
