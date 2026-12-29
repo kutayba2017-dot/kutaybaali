@@ -13,7 +13,7 @@ create policy ops_config_admin on public.ops_config for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
 insert into public.ops_config(key, value) values
-  ('ops_mode', 'auto'),               -- off | suggest | auto
+  ('ops_mode', 'suggest'),            -- off | suggest | auto (starts in suggest-only)
   ('since', now()::text),             -- only pros registered after this are auto-reviewed
   ('auto_approve_pros', 'on'),
   ('approve_daily_cap', '10'),
@@ -30,7 +30,10 @@ insert into public.ops_config(key, value) values
   ('quote_alert_hours', '12'),
   ('digest_hour', '5'),               -- UTC hour (05 = 08:00 Baghdad)
   ('ai', 'on'),                       -- uses ANTHROPIC_API_KEY when it exists
-  ('ai_daily_cap', '60')
+  ('ai_daily_cap', '60'),
+  ('cap_signups_day', '50'),          -- capacity alerts: signups in 24 h
+  ('cap_pros_backlog', '15'),         -- pros waiting for a decision
+  ('cap_db_mb', '350')                -- database size (free plan limit is 500 MB)
 on conflict (key) do nothing;
 
 -- 2) what the monitor did or noticed
@@ -75,7 +78,8 @@ returns jsonb language sql security definer set search_path to 'public', 'auth' 
     'quotes_requested',(select count(*) from public.quotes where status = 'requested'),
     'reports_open',(select count(*) from public.reports where status = 'open'),
     'payments_review',(select count(*) from public.payments where needs_review),
-    'attempts_24h',(select count(*) from public.contact_attempts where created_at > now() - interval '24 hours')
+    'attempts_24h',(select count(*) from public.contact_attempts where created_at > now() - interval '24 hours'),
+    'db_mb',       (select round(pg_database_size(current_database()) / 1048576.0))
   );
 $$;
 

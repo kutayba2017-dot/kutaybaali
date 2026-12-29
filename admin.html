@@ -233,7 +233,7 @@ const OPSF=[['auto_approve_pros','اعتماد المحترفين الجدد ت�
  ['auto_verify_pros','توثيق المحترفين تلقائياً (من سجلهم)','sw'],['verify_min_completed','حجوزات مكتملة للتوثيق','n'],['verify_min_reviews','عدد التقييمات للتوثيق','n'],['verify_min_rating','أدنى معدل تقييم للتوثيق','n'],['verify_min_days','أيام على التسجيل قبل التوثيق','n'],
  ['pro_remind_hours','تذكير المحترف بعد (ساعة)','n'],['pro_escalate_hours','تنبيهك بحجز بلا رد بعد (ساعة)','n'],['booking_expire_hours','إلغاء حجز لم يرد عليه المحترف بعد (ساعة)','n'],
  ['pay_remind_hours','تذكير الزبون بالعربون بعد (ساعة)','n'],['pay_escalate_hours','تنبيهك بعربون متأخر بعد (ساعة)','n'],['quote_alert_hours','تنبيهك بطلب سعر ينتظر بعد (ساعة)','n'],
- ['digest_hour','ساعة الملخص اليومي (بتوقيت UTC، 5 = الثامنة صباحاً ببغداد)','n'],['ai','استخدام الذكاء الاصطناعي (Claude)','sw'],['ai_daily_cap','أقصى طلبات للذكاء الاصطناعي في اليوم','n']];
+ ['digest_hour','ساعة الملخص اليومي (بتوقيت UTC، 5 = الثامنة صباحاً ببغداد)','n'],['ai','استخدام الذكاء الاصطناعي (Claude)','sw'],['ai_daily_cap','أقصى طلبات للذكاء الاصطناعي في اليوم','n'],['cap_signups_day','تنبيه التوسعة: تسجيلات في 24 ساعة','n'],['cap_pros_backlog','تنبيه التوسعة: محترفون ينتظرون القرار','n'],['cap_db_mb','تنبيه التوسعة: حجم قاعدة البيانات (ميغابايت)','n']];
 LIST.ops=function(){
  const c=D.opsc,mode=c.ops_mode||'off';let lr=null;try{lr=JSON.parse(c.last_run||'')}catch(e){}
  const mins=lr?Math.round((Date.now()-new Date(lr.at).getTime())/60000):null,stale=mode!='off'&&(mins===null||mins>45);

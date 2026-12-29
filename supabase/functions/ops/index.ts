@@ -42,6 +42,7 @@ const DEFAULTS: Record<string, string> = {
   pro_remind_hours: "6", pro_escalate_hours: "24", booking_expire_hours: "72",
   pay_remind_hours: "48", pay_escalate_hours: "72", quote_alert_hours: "12",
   digest_hour: "5", ai: "on", ai_daily_cap: "60", since: "",
+  cap_signups_day: "50", cap_pros_backlog: "15", cap_db_mb: "350",
 };
 type Cfg = Record<string, string>;
 async function loadCfg(): Promise<Cfg> {
@@ -337,6 +338,24 @@ async function watchQueues(run: Run, c: Cfg) {
   }
 }
 
+// ---------- capacity: tells the owner when the platform outgrows this setup ----------
+async function capacity(run: Run, c: Cfg, snap: Record<string, number>) {
+  if (!snap.users) return;
+  const note = "ما أكو مشكلة هسه، بس هذا وقت المراجعة: توسيع المراقب (ردود أسرع، حدود أعلى، ذكاء اصطناعي كامل) وخطة Supabase.";
+  const ask = async (id: string, title: string, detail: string) => {
+    if (await log({ kind: "capacity", level: "alert", title, detail: detail + " " + note, target_type: "system", dedupe: "cap:" + id })) {
+      alertAdmin(run, "المراقب: " + title, detail, "/admin.html#ops", false);
+    }
+  };
+  for (const m of [100, 250, 500, 1000, 2500, 5000, 10000]) {
+    if (snap.users >= m) await ask("users:" + m, "وصل عدد المستخدمين " + m, "المستخدمون الآن " + snap.users + ".");
+  }
+  const day = new Date().toISOString().slice(0, 10);
+  if (snap.signups_24h >= n(c, "cap_signups_day")) await ask("signups:" + day, "ضغط تسجيل عالٍ", snap.signups_24h + " تسجيل خلال 24 ساعة.");
+  if (snap.pros_pending >= n(c, "cap_pros_backlog")) await ask("backlog:" + day, "محترفون كثيرون بانتظار القرار", snap.pros_pending + " محترف ينتظرون.");
+  if (snap.db_mb >= n(c, "cap_db_mb")) await ask("db:" + Math.floor(snap.db_mb / 50), "قاعدة البيانات تكبر", "الحجم " + snap.db_mb + " ميغابايت من 500 في الخطة المجانية.");
+}
+
 // ---------- daily digest ----------
 async function digest(run: Run, c: Cfg, snap: Record<string, number>, ai: boolean) {
   const now = new Date();
@@ -397,6 +416,7 @@ async function runAll(source: string) {
   await step("verify", () => verifyPros(run, c));
   await step("bookings", () => followBookings(run, c));
   await step("queues", () => watchQueues(run, c));
+  await step("capacity", () => capacity(run, c, snap));
   await step("digest", () => digest(run, c, snap, ai));
 
   // owner notifications: urgent ones one by one (max 3), the rest in one grouped message
