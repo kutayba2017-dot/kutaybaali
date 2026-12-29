@@ -106,6 +106,14 @@ async function build(event: string, d: Record<string, string>): Promise<Msg[]> {
     if (!j) return [];
     return [{ users: await adminIds(), title: "📢 فرصة عمل بانتظار المراجعة", body: j.title, url: "/admin.html#jobs", tag: "job" }];
   }
+  if (event === "ops_admin" || event === "ops_user") {
+    // sent by the ops monitor function (hook secret only); text is clipped, links stay on the site
+    const clip = (s: unknown, k: number) => String(s || "").slice(0, k);
+    const url = clip(d.url || "/admin.html", 120);
+    if (!url.startsWith("/")) return [];
+    const users = event === "ops_admin" ? await adminIds() : (d.user_id ? [d.user_id] : []);
+    return [{ users, title: clip(d.title, 80), body: clip(d.body, 220), url, tag: clip(d.tag || "ops", 30) }];
+  }
   if (event === "new_application") {
     const { data: a } = await sb.from("applications").select("job_id").eq("id", d.id).maybeSingle();
     if (!a) return [];
