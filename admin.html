@@ -81,7 +81,7 @@ const ig=v=>{v=String(v||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\
 const igl=u=>u?'<a href="https://instagram.com/'+esc(u)+'" target="_blank" rel="noopener">@'+esc(u)+'</a>':'';
 const wal=n=>n?'<a href="https://wa.me/'+wn(n)+'" target="_blank" rel="noopener" dir="ltr">'+esc(n)+'</a>':'';
 const emb=u=>{u=String(u||'');let m=u.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/watch\?(?:[^#]*&)?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{11})/);if(m)return'https://www.youtube.com/embed/'+m[1];m=u.match(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]{10,})/);return m?'https://drive.google.com/file/d/'+m[1]+'/preview':''};
-let ME=null,V='dash';const D={pros:[],cont:{},works:[],bk:[],req:[],users:[],um:{},cfg:{},cats:[],log:[],att:[],rep:[],rev:[]};let LT='';
+let ME=null,V='dash';const D={pros:[],cont:{},works:[],bk:[],req:[],users:[],um:{},cfg:{},cats:[],log:[],att:[],rep:[],rev:[],ops:[],opsc:{}};let LT='';
 const S={pros:{q:'',st:'',cat:'',gov:'',pg:1,sel:new Set()},works:{q:'',st:'',pro:'',pg:1,sel:new Set()},bk:{q:'',st:'',from:'',to:'',pg:1},req:{q:'',st:'',pg:1},users:{q:'',pg:1},log:{q:'',pg:1},att:{q:'',pg:1},rep:{q:'',pg:1},rev:{q:'',pg:1},quo:{q:'',pg:1},jobs:{q:'',pg:1},apps:{q:'',pg:1},ev:{q:'',pg:1},pk:{q:'',pg:1}};
 const MODAL={save:null},ACT={},LIST={},PS=25;
 function toast(m,bad){const t=$('#toast');t.textContent=m;t.className=bad?'bad on':'on';clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',4500)}
@@ -103,16 +103,16 @@ const fsel=(k,f,o)=>'<select data-f="'+f+'">'+o+'</select>';
 // ---------------- data ----------------
 async function loadAll(){
  const q=(t,o)=>sb.from(t).select('*').order(o,{ascending:false}).limit(2000);
- const R=await Promise.all([q('pros','created_at'),sb.from('pro_contacts').select('*'),q('works','created_at'),q('bookings','created_at'),q('requests','created_at'),sb.rpc('admin_users'),sb.from('settings').select('*'),sb.from('categories').select('*').order('sort',{ascending:true}).order('name'),sb.from('admin_log').select('*').order('at',{ascending:false}).limit(1000),q('contact_attempts','created_at'),q('reports','created_at'),sb.from('reviews').select('id,pro_id,rating,comment,created_at').order('created_at',{ascending:false}).limit(2000),q('quotes','created_at'),q('jobs','created_at'),q('applications','created_at'),q('events','starts_at'),q('packages','created_at')]);
- const [p,c,w,b,r,u,s,cg,lg,at,rp,rv,qt,jb,ap,ev,pk]=R;D.quo=qt.data||[];D.jobs=jb.data||[];D.apps=ap.data||[];D.ev=ev.data||[];D.pk=pk.data||[];D.att=at.data||[];D.rep=rp.data||[];D.rev=rv.data||[];D.cats=cg.data||[];D.log=lg.data||[];{const on=D.cats.filter(x=>x.active).map(x=>x.name);CATS=on.length?on:CATS0.slice()}D.pros=p.data||[];D.cont={};(c.data||[]).forEach(x=>D.cont[x.pro_id]=x);D.works=w.data||[];D.bk=b.data||[];D.req=r.data||[];D.users=u.data||[];D.um={};D.users.forEach(x=>D.um[x.id]=x);D.cfg={};(s.data||[]).forEach(x=>D.cfg[x.key]=x.value);
+ const R=await Promise.all([q('pros','created_at'),sb.from('pro_contacts').select('*'),q('works','created_at'),q('bookings','created_at'),q('requests','created_at'),sb.rpc('admin_users'),sb.from('settings').select('*'),sb.from('categories').select('*').order('sort',{ascending:true}).order('name'),sb.from('admin_log').select('*').order('at',{ascending:false}).limit(1000),q('contact_attempts','created_at'),q('reports','created_at'),sb.from('reviews').select('id,pro_id,rating,comment,created_at').order('created_at',{ascending:false}).limit(2000),q('quotes','created_at'),q('jobs','created_at'),q('applications','created_at'),q('events','starts_at'),q('packages','created_at'),sb.from('ops_log').select('*').neq('kind','ai').order('at',{ascending:false}).limit(300),sb.from('ops_config').select('*')]);
+ const [p,c,w,b,r,u,s,cg,lg,at,rp,rv,qt,jb,ap,ev,pk,ol,oc]=R;D.ops=(ol&&ol.data)||[];D.opsc={};((oc&&oc.data)||[]).forEach(x=>D.opsc[x.key]=x.value);D.quo=qt.data||[];D.jobs=jb.data||[];D.apps=ap.data||[];D.ev=ev.data||[];D.pk=pk.data||[];D.att=at.data||[];D.rep=rp.data||[];D.rev=rv.data||[];D.cats=cg.data||[];D.log=lg.data||[];{const on=D.cats.filter(x=>x.active).map(x=>x.name);CATS=on.length?on:CATS0.slice()}D.pros=p.data||[];D.cont={};(c.data||[]).forEach(x=>D.cont[x.pro_id]=x);D.works=w.data||[];D.bk=b.data||[];D.req=r.data||[];D.users=u.data||[];D.um={};D.users.forEach(x=>D.um[x.id]=x);D.cfg={};(s.data||[]).forEach(x=>D.cfg[x.key]=x.value);
  const e=R.find(x=>x.error);if(e)toast('تعذر تحميل بعض البيانات: '+e.error.message+' — هل شغّلت admin.sql و admin2.sql؟',1);
 }
 async function logA(a,t){try{await sb.from('admin_log').insert({admin_email:ME.email,action:a,target:t||null,view:V})}catch(e){}}
 async function refresh(msg){if(msg&&msg!=='تم التحديث')await logA(msg,LT);await loadAll();nav();(LIST[V]||(()=>{}))();if(msg)toast(msg)}
 async function run(p,msg){const r=await p;if(r.error){toast(r.error.message,1);return false}await refresh(msg);return true}
 // ---------------- nav ----------------
-const VIEWS=[['dash','نظرة عامة'],['stats','إحصاءات'],['pros','المحترفون'],['media','صور البروفايل'],['works','الأعمال'],['bk','الحجوزات'],['req','الطلبات'],['quo','طلبات الأسعار'],['pk','الباقات'],['jobs','فرص العمل'],['apps','المتقدمون'],['ev','الفعاليات'],['rep','البلاغات'],['att','محاولات التواصل'],['rev','التقييمات'],['users','المستخدمون'],['cats','الأقسام'],['content','محتوى الموقع'],['cfg','الإعدادات'],['log','سجل النشاط']];
-const cnt={media:()=>D.pros.filter(p=>p.avatar_pending||p.cover_pending).length,pros:()=>D.pros.filter(p=>!p.approved).length,works:()=>D.works.filter(w=>!w.approved).length,bk:()=>D.bk.filter(b=>b.status=='pending').length,req:()=>D.req.filter(r=>!r.handled).length,rep:()=>D.rep.filter(r=>r.status=='open').length,quo:()=>D.quo.filter(x=>x.status=='requested').length,jobs:()=>D.jobs.filter(j=>j.status=='pending').length,apps:()=>D.apps.filter(a=>a.status=='new').length};
+const VIEWS=[['dash','نظرة عامة'],['ops','المراقب'],['stats','إحصاءات'],['pros','المحترفون'],['media','صور البروفايل'],['works','الأعمال'],['bk','الحجوزات'],['req','الطلبات'],['quo','طلبات الأسعار'],['pk','الباقات'],['jobs','فرص العمل'],['apps','المتقدمون'],['ev','الفعاليات'],['rep','البلاغات'],['att','محاولات التواصل'],['rev','التقييمات'],['users','المستخدمون'],['cats','الأقسام'],['content','محتوى الموقع'],['cfg','الإعدادات'],['log','سجل النشاط']];
+const cnt={ops:()=>D.ops.filter(x=>x.level=='alert'&&x.status=='open').length,media:()=>D.pros.filter(p=>p.avatar_pending||p.cover_pending).length,pros:()=>D.pros.filter(p=>!p.approved).length,works:()=>D.works.filter(w=>!w.approved).length,bk:()=>D.bk.filter(b=>b.status=='pending').length,req:()=>D.req.filter(r=>!r.handled).length,rep:()=>D.rep.filter(r=>r.status=='open').length,quo:()=>D.quo.filter(x=>x.status=='requested').length,jobs:()=>D.jobs.filter(j=>j.status=='pending').length,apps:()=>D.apps.filter(a=>a.status=='new').length};
 function nav(){$('#nav').innerHTML=VIEWS.map(v=>'<button class="nv'+(V==v[0]?' on':'')+'" data-a="go" data-id="'+v[0]+'"><span>'+v[1]+'</span>'+(cnt[v[0]]&&cnt[v[0]]()?'<span class="n">'+cnt[v[0]]()+'</span>':'')+'</button>').join('')}
 function go(v){V=VIEWS.some(x=>x[0]==v)?v:'dash';history.replaceState(null,'','#'+V);nav();LIST[V]()}
 // ---------------- dashboard ----------------
@@ -227,6 +227,48 @@ LIST.cfg=function(){
  '<div class="panel" style="max-width:720px;margin-top:14px"><h3>نسخة احتياطية</h3><p class="mu">تنزّل كل البيانات (المحترفون والأعمال والحجوزات والطلبات والإعدادات) في ملف JSON واحد.</p><button class="btn" data-a="backup">تنزيل نسخة احتياطية</button></div>';
 };
 
+
+// ---------------- ops monitor ----------------
+const OPSF=[['auto_approve_pros','اعتماد المحترفين الجدد تلقائياً','sw'],['approve_daily_cap','أقصى عدد اعتمادات في اليوم','n'],
+ ['auto_verify_pros','توثيق المحترفين تلقائياً (من سجلهم)','sw'],['verify_min_completed','حجوزات مكتملة للتوثيق','n'],['verify_min_reviews','عدد التقييمات للتوثيق','n'],['verify_min_rating','أدنى معدل تقييم للتوثيق','n'],['verify_min_days','أيام على التسجيل قبل التوثيق','n'],
+ ['pro_remind_hours','تذكير المحترف بعد (ساعة)','n'],['pro_escalate_hours','تنبيهك بحجز بلا رد بعد (ساعة)','n'],['booking_expire_hours','إلغاء حجز لم يرد عليه المحترف بعد (ساعة)','n'],
+ ['pay_remind_hours','تذكير الزبون بالعربون بعد (ساعة)','n'],['pay_escalate_hours','تنبيهك بعربون متأخر بعد (ساعة)','n'],['quote_alert_hours','تنبيهك بطلب سعر ينتظر بعد (ساعة)','n'],
+ ['digest_hour','ساعة الملخص اليومي (بتوقيت UTC، 5 = الثامنة صباحاً ببغداد)','n'],['ai','استخدام الذكاء الاصطناعي (Claude)','sw'],['ai_daily_cap','أقصى طلبات للذكاء الاصطناعي في اليوم','n'],['cap_signups_day','تنبيه التوسعة: تسجيلات في 24 ساعة','n'],['cap_pros_backlog','تنبيه التوسعة: محترفون ينتظرون القرار','n'],['cap_db_mb','تنبيه التوسعة: حجم قاعدة البيانات (ميغابايت)','n']];
+LIST.ops=function(){
+ const c=D.opsc,mode=c.ops_mode||'off';let lr=null;try{lr=JSON.parse(c.last_run||'')}catch(e){}
+ const mins=lr?Math.round((Date.now()-new Date(lr.at).getTime())/60000):null,stale=mode!='off'&&(mins===null||mins>45);
+ shell('المراقب','<button class="btn pr" data-a="opsrun">شغّل الفحص الآن</button> <button class="btn" data-a="reload">تحديث</button>','');
+ const open=D.ops.filter(x=>x.level=='alert'&&x.status=='open');
+ const st='<div class="panel" style="max-width:900px"><h3>الحالة</h3>'+
+  '<div class="todo"><span>الوضع</span><b>'+({off:'متوقف',suggest:'يوصي فقط، ولا ينفّذ',auto:'ينفّذ تلقائياً'}[mode]||esc(mode))+'</b></div>'+
+  '<div class="todo"><span>آخر فحص</span><b'+(stale?' style="color:#ff8a80"':'')+'>'+(lr?'قبل '+mins+' دقيقة'+(lr.failures&&lr.failures.length?' (فشل: '+esc(lr.failures.join('، '))+')':''):'لم يعمل بعد')+'</b></div>'+
+  (stale?'<div class="hint" style="margin-top:8px">المراقب لم يعمل منذ مدة. اضغط «شغّل الفحص الآن»، وإن تكرر فراجع جدولة ops-tick في Supabase.</div>':'')+
+  '<div class="todo"><span>الموقع</span><b>'+(lr?(lr.site?'يعمل':'<span style="color:#ff8a80">لا يستجيب</span>'):'-')+'</b></div>'+
+  '<div class="todo"><span>الذكاء الاصطناعي</span><b id="ops_ai">...</b></div>'+
+  '<div class="todo"><span>ينتظر قرارك</span><b>'+open.length+'</b></div></div>';
+ const field=([k,t,ty])=>{const v=c[k]!=null?c[k]:'';return ty=='sw'?'<label>'+t+'</label><select id="o_'+k+'"><option value="on"'+(v=='on'?' selected':'')+'>مفعّل</option><option value="off"'+(v!='on'?' selected':'')+'>متوقف</option></select>':'<label>'+t+'</label><input id="o_'+k+'" type="number" min="0" step="any" value="'+esc(v)+'">'};
+ const set='<div class="panel" style="max-width:900px;margin-top:14px"><h3>الإعدادات</h3><label>وضع المراقب</label><select id="o_ops_mode"><option value="off"'+(mode=='off'?' selected':'')+'>متوقف</option><option value="suggest"'+(mode=='suggest'?' selected':'')+'>يوصي فقط (يكتب توصيات ولا ينفّذ)</option><option value="auto"'+(mode=='auto'?' selected':'')+'>ينفّذ تلقائياً (المهام الآمنة فقط)</option></select>'+
+  '<div class="hint" style="margin-top:8px">لا يلمس المال أبداً: لا إرجاع ولا تحويل ولا تغيير للوضع الحقيقي لويل، ولا يحذف ولا يحظر. كل ما ينفّذه يظهر أدناه ويمكن التراجع عنه.</div>'+
+  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 14px">'+OPSF.map(field).join('')+'</div>'+
+  '<div style="margin-top:14px"><button class="btn pr" data-a="opssave">حفظ الإعدادات</button></div></div>';
+ const view={pro:'pros',booking:'bk',quote:'quo',report:'rep',payment:'bk',user:'att',work:'works'};
+ const rows=D.ops.slice(0,150).map(r=>{
+  const b=[];
+  if(r.apply&&r.status=='open')b.push(bt('opsapply',r.id,'نفّذ التوصية','pr'));
+  if(r.undo&&r.status=='done')b.push(bt('opsundo',r.id,'تراجع'));
+  if(view[r.target_type])b.push(bt('go',view[r.target_type],'فتح القسم'));
+  if(r.level=='alert'&&r.status=='open')b.push(bt('opsdone',r.id,'تمت المعالجة'));
+  const tag=r.level=='action'?'<span class="b">نفّذ المراقب</span>':(r.level=='alert'?(r.status=='open'?'<span class="b wr">يحتاجك</span>':'<span class="mu">'+(r.status=='undone'?'تُرك':'عولج')+'</span>'):'<span class="mu">'+(r.status=='undone'?'تُرك':'معلومة')+'</span>');
+  return [fmt(r.at),'<b>'+esc(r.title)+'</b>'+(r.detail?'<div class="mu">'+esc(r.detail)+'</div>':''),tag+(r.status=='undone'&&r.level=='action'?' <span class="mu">(تراجعتَ عنه)</span>':''),b.join(' ')||'-']});
+ $('#list').innerHTML=st+set+'<h3 style="margin:18px 0 8px">ما نفّذه المراقب وما يحتاجك</h3>'+tbl(['الوقت','الحدث','الحالة','إجراءات'],rows);
+ sb.functions.invoke('ops',{body:{action:'status'}}).then(r=>{const e=document.getElementById('ops_ai');if(!e)return;const d=r.data||{};e.textContent=r.error?'تعذر الفحص':(d.ai_key?(d.ai_on?'مفعّل':'المفتاح موجود لكنه متوقف من الإعدادات'):'غير مفعّل: أضف ANTHROPIC_API_KEY في Supabase')})
+};
+ACT.opsrun=async()=>{toast('جاري الفحص...');const r=await sb.functions.invoke('ops',{body:{action:'run'}});if(r.error)return toast('تعذر تشغيل الفحص',1);const d=r.data||{};if(d.skipped)return toast('المراقب متوقف. غيّر وضعه من الإعدادات',1);await refresh();toast('تم الفحص: '+(d.actions||0)+' إجراء، '+(d.alerts||0)+' تنبيه')};
+ACT.opssave=async()=>{const rows=[{key:'ops_mode',value:$('#o_ops_mode').value}];for(const f of OPSF){const el=document.getElementById('o_'+f[0]);if(!el)continue;let v=el.value;if(f[2]=='n'){if(v===''||isNaN(+v)||+v<0)return toast('قيمة غير صحيحة: '+f[1],1);v=String(+v)}rows.push({key:f[0],value:v})}
+ const r=await sb.from('ops_config').upsert(rows.map(x=>({...x,updated_at:new Date().toISOString()})),{onConflict:'key'});if(r.error)return toast(r.error.message,1);await refresh('حُفظت إعدادات المراقب')};
+ACT.opsdone=id=>run(sb.from('ops_log').update({status:'handled'}).eq('id',id),'تمت معالجة تنبيه المراقب');
+ACT.opsapply=async id=>{const r=D.ops.find(x=>x.id==id);if(!r||!r.apply)return;const [k,t]=r.apply.split(':');const q=k=='approve'?sb.from('pros').update({approved:true}).eq('id',t):(k=='verify'?sb.from('pros').update({verified:true}).eq('id',t):null);if(!q)return;const x=await q;if(x.error)return toast(x.error.message,1);await sb.from('ops_log').update({status:'handled'}).eq('id',id);await refresh(k=='approve'?'تم اعتماد المحترف':'تم التوثيق')};
+ACT.opsundo=async id=>{const r=D.ops.find(x=>x.id==id);if(!r||!r.undo)return;const [k,t]=r.undo.split(':');const q=k=='unapprove'?sb.from('pros').update({approved:false}).eq('id',t):(k=='unverify'?sb.from('pros').update({verified:false}).eq('id',t):(k=='reopen'?sb.from('bookings').update({status:'pending'}).eq('id',t).eq('status','cancelled'):null));if(!q)return;const x=await q;if(x.error)return toast(x.error.message,1);await sb.from('ops_log').update({status:'undone'}).eq('id',id);await refresh('تراجعتُ عن إجراء المراقب')};
 
 // ---------------- admin 2: stats, categories, content, log ----------------
 function tlabel(a,id,b){try{
